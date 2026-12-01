@@ -15,21 +15,21 @@ export default function Lp12Hero({ variant }: { variant: string }) {
   return (
     <section
       aria-labelledby="lp12-titulo"
-      className="relative overflow-hidden bg-lp-off px-4 pt-5 pb-14 sm:px-6 md:pt-14 md:pb-20"
+      className="relative overflow-hidden bg-lp-off px-4 pt-3 pb-14 sm:px-6 md:pt-14 md:pb-20"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-lp-gold-2/15 blur-3xl"
       />
-      <div className="relative mx-auto grid max-w-[1180px] grid-cols-1 gap-5 md:grid-cols-[1.1fr_1fr] md:gap-x-14 md:gap-y-8">
+      <div className="relative mx-auto grid max-w-[1180px] grid-cols-1 gap-3 sm:gap-5 md:grid-cols-[1.1fr_1fr] md:gap-x-14 md:gap-y-8">
         <div className="md:col-start-1 md:row-start-1 md:self-end">
           <h1
             id="lp12-titulo"
-            className="font-lp-display text-[23px] leading-[1.18] font-semibold text-lp-ink sm:text-[32px] md:text-[clamp(2.2rem,3.2vw,3.3rem)] md:leading-[1.1]"
+            className="font-lp-display text-[21px] leading-[1.15] font-semibold text-lp-ink sm:text-[32px] md:text-[clamp(2.2rem,3.2vw,3.3rem)] md:leading-[1.1]"
           >
             {hero.title}
           </h1>
-          <h2 className="mt-3 max-w-[560px] text-[15px] leading-[1.45] font-normal text-lp-text-muted md:mt-5 md:text-[19px]">
+          <h2 className="mt-2 max-w-[560px] text-[14px] leading-[1.4] sm:mt-3 sm:text-[15px] sm:leading-[1.45] font-normal text-lp-text-muted md:mt-5 md:text-[19px]">
             {hero.subtitle}
           </h2>
         </div>
@@ -37,7 +37,7 @@ export default function Lp12Hero({ variant }: { variant: string }) {
         <div
           id="formulario"
           data-section="form"
-          className="scroll-mt-28 rounded-[22px] border border-lp-border-gold bg-lp-panel p-4 shadow-[0_20px_60px_rgba(245,166,35,0.12)] sm:p-[26px] md:col-start-2 md:row-span-2 md:row-start-1 md:self-center"
+          className="scroll-mt-28 rounded-[22px] border border-lp-border-gold bg-lp-panel p-3 shadow-[0_20px_60px_rgba(245,166,35,0.12)] sm:p-[26px] md:col-start-2 md:row-span-2 md:row-start-1 md:self-center"
         >
           <LeadForm variant={variant} fields={fields} submitLabel={cta} />
         </div>
