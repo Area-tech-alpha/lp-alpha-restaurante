@@ -51,6 +51,28 @@
   --lp-hero-bg: #000000;
 }
 
+/* lp-12 (Oferta de Natal): por enquanto igual ao tema "black" da lp-11.
+   Identidade nova = trocar só os valores daqui (cores e fontes). */
+[data-theme="natal"] {
+  --lp-white: #0f0f0f;
+  --lp-off: #0a0a0a;
+  --lp-panel: #1a1a1a;
+  --lp-ink: #ffffff;
+  --lp-text: #f2f2f2;
+  --lp-text-muted: #b4b4b4;
+  --lp-text-dim: #7d7d7d;
+  --lp-gold-1: #FFB703;
+  --lp-gold-2: #F5A623;
+  --lp-on-gold: #141005;
+  --lp-border: rgba(255, 255, 255, .1);
+  --lp-border-strong: rgba(255, 255, 255, .18);
+  --lp-border-gold: rgba(255, 183, 3, .5);
+  --lp-dark: #050505;
+  --lp-hero-bg: #000000;
+  /* Fontes: carregue a nova em app/layout.tsx (next/font) e aponte aqui, ex.:
+     --font-clash-display: var(--font-nova-display); */
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-card: var(--bg-card);

@@ -14,6 +14,7 @@ import StickyCta from "@/components/ui/sticky-cta";
 import CountdownBar from "@/components/ui/countdown-bar";
 import AgendamentoLanding from "@/components/agendamento-landing";
 import BlackFridayLanding from "@/components/black-friday-landing";
+import Lp12Landing from "@/components/lp12-landing";
 import { content } from "@/lib/content";
 import { isVariantSlug, variants, variantSlugs, type Variant } from "@/lib/variants";
 
@@ -33,8 +34,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { variant } = await params;
   if (!isVariantSlug(variant)) return {};
-  if ((variants[variant] as Variant).layout === "black-friday") {
-    const { title, description, ogImage } = content.blackFriday.meta;
+  const layout = (variants[variant] as Variant).layout;
+  if (layout === "black-friday" || layout === "natal") {
+    const { title, description, ogImage } =
+      layout === "natal" ? content.natal.meta : content.blackFriday.meta;
     return {
       title,
       description,
@@ -68,6 +71,10 @@ export default async function VariantPage({
 
   if (config.layout === "black-friday" && config.countdown) {
     return <BlackFridayLanding variant={variant} theme={config.theme} countdown={config.countdown} />;
+  }
+
+  if (config.layout === "natal" && config.countdown) {
+    return <Lp12Landing variant={variant} theme={config.theme} countdown={config.countdown} />;
   }
 
   if (config.layout === "agendamento") {

@@ -5,6 +5,15 @@ export type BlackFridayDepoimento = {
   resultado: string;
 };
 
+// Vídeo de depoimento real (enviado pelo Gabriel). Arquivos em public/lp-12;
+// o vídeo só baixa quando a pessoa clica (preload="none" + poster).
+export type NatalDepoimento = {
+  src: string;
+  poster: string;
+  nome: string;
+  restaurante: string;
+};
+
 export const content = {
   hero: {
     logoAlt: "Alpha Assessoria",
@@ -416,6 +425,48 @@ export const content = {
       title: "Você já acompanha a Alpha. Até 27/11, começar custa 40% menos.",
       text: "A Alpha nunca fez Black Friday. Esta é a primeira. Às 23h59 do dia 27/11, o desconto de 40% e os 3 bônus deixam de valer, e contratar a Alpha volta a custar o preço cheio. Clique no botão, preencha o formulário e o nosso time chama você em menos de 1 minuto para garantir a sua condição.",
       cta: "GARANTIR MINHA CONDIÇÃO DE BLACK FRIDAY",
+    },
+  },
+
+  // lp-12 (layout "natal"). Copy literal. Imagens centralizadas aqui; cores e
+  // fontes no bloco [data-theme="natal"] de app/globals.css.
+  natal: {
+    meta: {
+      title: "Oferta de Natal da Alpha",
+      description:
+        "1º mês grátis em qualquer plano da Alpha e 1 mês grátis de CardápioWeb para o seu restaurante. Só até 21/12.",
+      ogImage: { url: "/opengraph-image", alt: "Oferta de Natal da Alpha" },
+    },
+    cta: "QUERO MEU PRIMEIRO MÊS GRÁTIS",
+    hero: {
+      chapeu: "OFERTA DE NATAL DA ALPHA · ATÉ 21/12",
+      title:
+        "Vamos trabalhar 1 mês de graça para você vender ainda mais em dezembro e começar 2027 vendendo mais do que no janeiro passado.",
+      subtitle:
+        "A gente monta um plano de ação de Natal para o seu restaurante: promove os produtos certos para trazer cliente novo em dezembro e transformar esse cliente em cliente fiel o ano todo.",
+      bonusTitle: "Você ainda leva:",
+      bonus: [
+        "1º mês grátis em qualquer plano da Alpha, o que dá cerca de R$ 2.500 no plano mais vendido",
+        "1 mês grátis de CardápioWeb, o cardápio digital que usamos na Alpha's Pizzaria",
+      ],
+    },
+    objecoes: {
+      title: "Dezembro é o único mês em que começar o marketing não pesa no seu caixa.",
+      text: 'Se o seu dezembro está cheio, é agora que tem mais gente para conhecer o seu restaurante e voltar em janeiro, quando o movimento cai para todo mundo. E se o ano foi apertado e ainda tem 13º para pagar, o primeiro mês não sai do seu bolso. Deixar para o "ano que vem, agora vai" é começar do zero em janeiro, e pagando desde o primeiro dia.',
+    },
+    pizzaria: {
+      title: "A gente abriu uma pizzaria em dezembro e, em 15 dias, ela já tinha passado de R$ 100 mil.",
+      text: "A Alpha's Pizzaria começou em dezembro de 2025, só no delivery, com combos no cardápio digital e ações para fazer as pessoas conhecerem a casa, e fechou o primeiro mês com R$ 228 mil de faturamento. É essa mesma estratégia que a gente adapta para a sua hamburgueria, o seu japonês ou a sua pizzaria. O cardápio digital que roda lá é o CardápioWeb, e 1 mês dele entra de bônus para você.",
+      logo: { src: "/lp-11/cardapio-web-logo.jpg", alt: "CardápioWeb", width: 810, height: 525 },
+    },
+    depoimentos: {
+      title: "Desconfiar de agência é normal. Por isso, quem fala aqui são os clientes.",
+      // SÓ vídeos reais enviados pelo Gabriel. Lista vazia = seção oculta.
+      items: [] as readonly NatalDepoimento[],
+    },
+    fechamento: {
+      title: "Em janeiro, todo mundo promete que agora vai. Você pode chegar lá já vendendo.",
+      text: "Até 21/12, o primeiro mês é por nossa conta e o CardápioWeb vem junto. Preencha o formulário e, em até 1 minuto, alguém do nosso time comercial chama você para marcar a sua consultoria gratuita.",
     },
   },
 
