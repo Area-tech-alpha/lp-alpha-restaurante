@@ -1,4 +1,5 @@
 import Lp12Cta from "@/components/sections/lp12-cta";
+import NatalDivider from "@/components/ui/natal-divider";
 import ScrollFade from "@/components/ui/scroll-fade";
 import { content } from "@/lib/content";
 
@@ -6,15 +7,17 @@ const c = content.natal.objecoes;
 
 export default function Lp12Objecoes() {
   return (
-    <section aria-labelledby="lp12-objecoes" className="natal-light px-4 py-14 sm:px-6 md:py-24">
-      <ScrollFade className="mx-auto max-w-[820px] text-center">
-        <h2
-          id="lp12-objecoes"
-          className="font-lp-display text-[clamp(1.6rem,3.6vw,2.5rem)] leading-[1.15] font-semibold text-[var(--natal-title)]"
-        >
+    <section aria-labelledby="lp12-objecoes" className="natal-light px-5 py-12 sm:px-8 md:pt-[104px] md:pb-[120px]">
+      <ScrollFade className="mx-auto max-w-[760px] text-center">
+        <NatalDivider />
+        <h2 id="lp12-objecoes" className="natal-section-title">
           {c.title}
         </h2>
-        <p className="mt-5 text-base leading-[1.6] text-lp-text-muted md:text-lg">{c.text}</p>
+        {c.paragraphs.map((p) => (
+          <p key={p} className="natal-section-text">
+            {p}
+          </p>
+        ))}
       </ScrollFade>
       <ScrollFade delay={100}>
         <Lp12Cta id="objecoes" />

@@ -1,5 +1,6 @@
 import Lp12Cta from "@/components/sections/lp12-cta";
 import Lp12Videos from "@/components/sections/lp12-videos";
+import NatalDivider from "@/components/ui/natal-divider";
 import ScrollFade from "@/components/ui/scroll-fade";
 import { content } from "@/lib/content";
 
@@ -7,13 +8,11 @@ const c = content.natal.depoimentos;
 
 export default function Lp12Depoimentos() {
   return (
-    <section aria-labelledby="lp12-depoimentos" className="natal-light px-4 py-14 sm:px-6 md:py-24">
-      <div className="mx-auto max-w-[1180px]">
-        <ScrollFade>
-          <h2
-            id="lp12-depoimentos"
-            className="mx-auto max-w-[820px] text-center font-lp-display text-[clamp(1.6rem,3.6vw,2.5rem)] leading-[1.15] font-semibold text-[var(--natal-title)]"
-          >
+    <section aria-labelledby="lp12-depoimentos" className="natal-light px-5 py-14 sm:px-8 md:pt-28 md:pb-[120px]">
+      <div className="mx-auto max-w-[1000px]">
+        <ScrollFade className="text-center">
+          <NatalDivider />
+          <h2 id="lp12-depoimentos" className="natal-section-title mx-auto max-w-[820px]">
             {c.title}
           </h2>
         </ScrollFade>
