@@ -1,8 +1,9 @@
+import Image from "next/image";
 import { Check } from "lucide-react";
 import LeadForm from "@/components/lead-form";
 import { content } from "@/lib/content";
 
-const { hero, cta } = content.natal;
+const { hero, cta, logo } = content.natal;
 
 // Faturamento do maior para o menor, como na lp-11.
 const fields = {
@@ -15,14 +16,19 @@ export default function Lp12Hero({ variant }: { variant: string }) {
   return (
     <section
       aria-labelledby="lp12-titulo"
-      className="relative overflow-hidden bg-lp-off px-4 pt-3 pb-14 sm:px-6 md:pt-14 md:pb-20"
+      className="natal-dark relative overflow-hidden px-4 pt-3 pb-14 sm:px-6 md:pt-14 md:pb-20"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-lp-gold-2/15 blur-3xl"
-      />
       <div className="relative mx-auto grid max-w-[1180px] grid-cols-1 gap-3 sm:gap-5 md:grid-cols-[1.1fr_1fr] md:gap-x-14 md:gap-y-8">
         <div className="md:col-start-1 md:row-start-1 md:self-end">
+          <Image
+            src={logo.src}
+            alt={logo.alt}
+            width={logo.width}
+            height={logo.height}
+            priority
+            sizes="(min-width: 768px) 240px, 180px"
+            className="mb-2 h-auto w-[180px] md:mb-6 md:w-[240px]"
+          />
           <h1
             id="lp12-titulo"
             className="font-lp-display text-[21px] leading-[1.15] font-semibold text-lp-ink sm:text-[32px] md:text-[clamp(2.2rem,3.2vw,3.3rem)] md:leading-[1.1]"
@@ -37,7 +43,7 @@ export default function Lp12Hero({ variant }: { variant: string }) {
         <div
           id="formulario"
           data-section="form"
-          className="scroll-mt-28 rounded-[22px] border border-lp-border-gold bg-lp-panel p-3 shadow-[0_20px_60px_rgba(245,166,35,0.12)] sm:p-[26px] md:col-start-2 md:row-span-2 md:row-start-1 md:self-center"
+          className="natal-light scroll-mt-28 rounded-[22px] border border-lp-border-gold bg-lp-off p-3 sm:p-[26px] md:col-start-2 md:row-span-2 md:row-start-1 md:self-center"
         >
           <LeadForm variant={variant} fields={fields} submitLabel={cta} />
         </div>

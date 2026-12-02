@@ -8,7 +8,7 @@ export default function Lp12Depoimentos() {
   if (c.items.length === 0) return null;
 
   return (
-    <section aria-labelledby="lp12-depoimentos" className="bg-lp-panel px-4 py-14 sm:px-6 md:py-24">
+    <section aria-labelledby="lp12-depoimentos" className="bg-lp-off px-4 py-14 sm:px-6 md:py-24">
       <div className="mx-auto max-w-[1180px]">
         <h2
           id="lp12-depoimentos"
@@ -18,7 +18,7 @@ export default function Lp12Depoimentos() {
         </h2>
         <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
           {c.items.map((d) => (
-            <li key={d.src} className="overflow-hidden rounded-2xl border border-lp-border bg-lp-off">
+            <li key={d.src} className="overflow-hidden rounded-2xl border border-lp-border bg-lp-white">
               <video
                 src={d.src}
                 poster={d.poster}

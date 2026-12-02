@@ -51,26 +51,57 @@
   --lp-hero-bg: #000000;
 }
 
-/* lp-12 (Oferta de Natal): por enquanto igual ao tema "black" da lp-11.
-   Identidade nova = trocar só os valores daqui (cores e fontes). */
-[data-theme="natal"] {
-  --lp-white: #0f0f0f;
-  --lp-off: #0a0a0a;
-  --lp-panel: #1a1a1a;
-  --lp-ink: #ffffff;
-  --lp-text: #f2f2f2;
-  --lp-text-muted: #b4b4b4;
-  --lp-text-dim: #7d7d7d;
-  --lp-gold-1: #FFB703;
-  --lp-gold-2: #F5A623;
-  --lp-on-gold: #141005;
-  --lp-border: rgba(255, 255, 255, .1);
-  --lp-border-strong: rgba(255, 255, 255, .18);
-  --lp-border-gold: rgba(255, 183, 3, .5);
-  --lp-dark: #050505;
-  --lp-hero-bg: #000000;
-  /* Fontes: carregue a nova em app/layout.tsx (next/font) e aponte aqui, ex.:
-     --font-clash-display: var(--font-nova-display); */
+/* lp-12 (Oferta de Natal) — identidade "Natal Alpha". Claro (creme) é o padrão;
+   .natal-dark troca os mesmos tokens --lp-* para as seções vermelhas, e
+   .natal-light volta ao claro dentro delas (ex.: card do form no hero). */
+[data-theme="natal"],
+[data-theme="natal"] .natal-dark .natal-light {
+  --natal-wine: #450005;
+  --natal-red: #8B000A;
+  --natal-red-hi: #AB000E;
+  --natal-cream: #FDEBD2;
+  --natal-cream-bg: #FCEED9;
+
+  --lp-white: #ffffff;
+  --lp-off: var(--natal-cream-bg);
+  --lp-panel: #ffffff;
+  --lp-ink: var(--natal-red);
+  --lp-text: #2b0a0c;
+  --lp-text-muted: #5c1016;
+  /* placeholder: 5:1 sobre o campo branco */
+  --lp-text-dim: #86575b;
+  --lp-gold-1: var(--natal-red);
+  --lp-gold-2: var(--natal-red);
+  --lp-amber: var(--natal-red);
+  --lp-on-gold: var(--natal-cream);
+  --lp-border: rgba(139, 0, 10, .22);
+  --lp-border-strong: rgba(139, 0, 10, .4);
+  --lp-border-gold: var(--natal-red);
+  --lp-dark: var(--natal-wine);
+  --lp-hero-bg: var(--natal-wine);
+  --natal-focus-ring: rgba(139, 0, 10, .16);
+  --natal-btn-shadow: rgba(69, 0, 5, .25);
+  --font-clash-display: var(--font-caslon);
+  color: var(--lp-text);
+}
+
+[data-theme="natal"] .natal-dark {
+  --lp-white: rgba(253, 235, 210, .08);
+  --lp-ink: var(--natal-cream);
+  --lp-text: var(--natal-cream);
+  --lp-text-muted: #f6dfc2;
+  --lp-text-dim: #efd0aa;
+  --lp-gold-1: var(--natal-cream);
+  --lp-gold-2: var(--natal-cream);
+  --lp-amber: var(--natal-cream);
+  --lp-on-gold: var(--natal-red);
+  --lp-border: rgba(253, 235, 210, .22);
+  --lp-border-strong: rgba(253, 235, 210, .4);
+  --lp-border-gold: var(--natal-cream);
+  --natal-btn-shadow: rgba(0, 0, 0, .3);
+  background-color: var(--natal-wine);
+  background-image: radial-gradient(120% 120% at 0% 100%, var(--natal-red-hi) 0%, var(--natal-red) 35%, var(--natal-wine) 85%);
+  color: var(--lp-text);
 }
 
 @theme inline {
@@ -269,3 +300,40 @@ body {
   [data-theme="natal"] #formulario .phone-input-wrapper button { height: 44px; padding-block: 0; }
   [data-theme="natal"] #formulario button[type="submit"] { margin-top: 2px; padding-block: 11px; }
 }
+
+/* lp-12: cronômetro creme/vinho, botões sem o brilho dourado e foco vermelho nos campos. */
+[data-theme="natal"] [role="timer"] {
+  background: var(--natal-cream-bg);
+  color: var(--natal-wine);
+  border-bottom: 1px solid rgba(69, 0, 5, .15);
+}
+[data-theme="natal"] a[data-cta],
+[data-theme="natal"] #formulario button[type="submit"] {
+  background-image: none;
+  box-shadow: 0 8px 22px var(--natal-btn-shadow);
+  transition: transform .2s, filter .2s, box-shadow .2s;
+}
+[data-theme="natal"] a[data-cta]:hover,
+[data-theme="natal"] #formulario button[type="submit"]:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 26px var(--natal-btn-shadow);
+}
+[data-theme="natal"] #formulario input:focus,
+[data-theme="natal"] #formulario select:focus,
+[data-theme="natal"] #formulario .phone-input-wrapper .PhoneInputInput:focus {
+  box-shadow: 0 0 0 3px var(--natal-focus-ring);
+}
+[data-theme="natal"] #formulario {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+}
+
+/* Faixa decorativa com o padrão tipográfico do PSD. */
+.natal-pattern {
+  font-family: var(--font-caslon), serif;
+  white-space: nowrap;
+  line-height: 1;
+}
+.natal-pattern i { font-style: italic; font-weight: 400; }
+.natal-pattern b { font-weight: 700; }
+

@@ -5,7 +5,7 @@ const c = content.natal.objecoes;
 
 export default function Lp12Objecoes() {
   return (
-    <section aria-labelledby="lp12-objecoes" className="bg-lp-panel px-4 py-14 sm:px-6 md:py-24">
+    <section aria-labelledby="lp12-objecoes" className="bg-lp-off px-4 py-14 sm:px-6 md:py-24">
       <div className="mx-auto max-w-[820px] text-center">
         <h2
           id="lp12-objecoes"

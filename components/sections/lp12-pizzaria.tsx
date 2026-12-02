@@ -6,7 +6,7 @@ const c = content.natal.pizzaria;
 
 export default function Lp12Pizzaria() {
   return (
-    <section aria-labelledby="lp12-pizzaria" className="bg-lp-off px-4 py-14 sm:px-6 md:py-24">
+    <section aria-labelledby="lp12-pizzaria" className="natal-dark px-4 py-14 sm:px-6 md:py-24">
       <div className="mx-auto grid max-w-[1080px] grid-cols-1 items-center gap-8 md:grid-cols-[1.4fr_1fr] md:gap-14">
         <div>
           <h2
