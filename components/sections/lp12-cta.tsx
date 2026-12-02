@@ -9,7 +9,7 @@ export default function Lp12Cta({ id, align = "center" }: { id: string; align?: 
         href="#formulario"
         focusId="nome"
         data-cta={`lp12-${id}`}
-        className="natal-cta min-h-[56px] w-full px-5 text-center text-[15px] whitespace-nowrap uppercase sm:w-auto sm:px-9 md:min-h-[60px] md:text-[16px]"
+        className="natal-cta min-h-[56px] w-full px-4 text-center text-[14px] uppercase sm:whitespace-nowrap sm:text-[15px] sm:w-auto sm:px-9 md:min-h-[60px] md:text-[16px]"
       >
         {content.natal.cta}
       </LpCtaButton>
