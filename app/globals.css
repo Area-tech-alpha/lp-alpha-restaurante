@@ -233,3 +233,39 @@ body {
   background-clip: text;
   color: transparent;
 }
+
+/* lp-12, só celular: form e cronômetro compactos para o botão do form caber na
+   primeira tela real (~390x700). Inputs com 44px e fonte 16px (sem zoom no iOS).
+   Escopado no tema "natal" para não mexer no form compartilhado das outras LPs. */
+@media (max-width: 639px) {
+  [data-theme="natal"] [role="timer"] { padding-block: 4px; }
+  [data-theme="natal"] [role="timer"] > div { gap: 2px; }
+  [data-theme="natal"] [role="timer"] > div > span { font-size: 10px; }
+  [data-theme="natal"] [role="timer"] > div > div { gap: 14px; }
+  [data-theme="natal"] [role="timer"] > div > div > div > span:first-child { font-size: 18px; }
+  [data-theme="natal"] [role="timer"] > div > div > div > span:last-child { margin-top: 2px; font-size: 8px; }
+
+  [data-theme="natal"] #formulario form { gap: 6px; }
+  /* Rótulos ocultos só visualmente (seguem para leitor de tela); o placeholder identifica o campo. */
+  [data-theme="natal"] #formulario label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  [data-theme="natal"] #formulario input,
+  [data-theme="natal"] #formulario select {
+    height: 44px;
+    padding-block: 0;
+    font-size: 16px;
+  }
+  [data-theme="natal"] #formulario { padding: 10px; }
+  [data-theme="natal"] #formulario .phone-input-wrapper { align-items: stretch; }
+  [data-theme="natal"] #formulario .phone-input-wrapper button { height: 44px; padding-block: 0; }
+  [data-theme="natal"] #formulario button[type="submit"] { margin-top: 2px; padding-block: 11px; }
+}
