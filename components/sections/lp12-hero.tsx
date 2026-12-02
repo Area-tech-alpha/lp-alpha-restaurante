@@ -1,70 +1,66 @@
-import { Check } from "lucide-react";
+import Image from "next/image";
+import AlphaMark from "@/components/ui/alpha-mark";
 import NatalGift from "@/components/ui/natal-gift";
-import NatalGiftBox from "@/components/ui/natal-gift-box";
+import { NatalFita, NatalObject } from "@/components/ui/natal-ornament";
+import { renderItalics, splitMarked } from "@/components/ui/natal-marked";
 import { content } from "@/lib/content";
 
 const { hero, cta } = content.natal;
+const title = splitMarked(hero.title);
 
 // Faturamento do maior para o menor, como na lp-11.
 const fields = {
   faturamento: { options: [...content.form.fields.faturamento.options].reverse() },
 };
 
-// *trecho* do título vai em dourado itálico.
-function renderTitle(text: string) {
-  return text.split("*").map((part, i) =>
-    i % 2 === 1 ? (
-      <em key={i} className="font-semibold text-[var(--natal-gold)] italic">
-        {part}
-      </em>
-    ) : (
-      part
-    )
-  );
-}
-
-// Celular: marca → H1 → H2 → form (presente) → "Você ainda leva".
-// Desktop (lg+): marca, títulos e bônus à esquerda; form à direita.
+// Primeira dobra (REF-primeira-dobra-1440). Desktop: oferta monumental à esquerda,
+// presente no centro cortado pela base (atrás do card), fita entrando pela borda
+// esquerda e form à direita. Celular: logo → H1 → form → H2 → presente menor.
 export default function Lp12Hero({ variant }: { variant: string }) {
   return (
     <section
       aria-labelledby="lp12-titulo"
-      className="natal-red relative overflow-hidden px-5 pt-4 pb-16 sm:px-8 lg:pt-14 lg:pb-[120px]"
+      className="natal-hero natal-cinematic relative overflow-hidden px-5 pt-4 pb-[210px] sm:px-8 lg:px-[110px] lg:pt-6 lg:pb-20"
     >
-      <NatalGiftBox />
-      <div className="relative z-[2] mx-auto grid max-w-[1280px] grid-cols-1 gap-3.5 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-x-[72px]">
-        <div className="lg:col-start-1 lg:row-start-1">
-          <p className="natal-wordmark text-[26px] text-[var(--natal-cream)] lg:text-[34px]">
-            <i>Natal</i> <b>Alpha</b>
-          </p>
-          <h1
-            id="lp12-titulo"
-            className="mt-3.5 font-lp-display text-[24px] leading-[1.2] font-bold tracking-[-0.01em] text-[var(--natal-cream)] lg:mt-12 lg:text-[clamp(30px,3.4vw,48px)] lg:leading-[1.14]"
-          >
-            {renderTitle(hero.title)}
-          </h1>
-          <h2 className="mt-3.5 max-w-[640px] text-[15px] leading-[1.5] font-normal text-[var(--natal-cream-soft)] lg:mt-6 lg:text-[19px] lg:leading-[1.6]">
+      <AlphaMark className="natal-mark-bg natal-mark-hero" />
+      <NatalFita className="natal-hero-fita" />
+      <NatalObject
+        src="/lp-12/presente-veludo-vermelho.webp"
+        width={1023}
+        height={1088}
+        sizes="(min-width: 1024px) 520px, 230px"
+        priority
+        className="natal-hero-presente"
+      />
+
+      <div className="relative z-[2] mx-auto max-w-[1220px]">
+        <div className="border-b border-[rgba(255,241,216,0.18)] pb-4 lg:pb-7">
+          <Image
+            src="/lp-12/logo-natalalpha-creme.webp"
+            alt="Natal Alpha"
+            width={640}
+            height={132}
+            priority
+            sizes="(min-width: 1024px) 184px, 140px"
+            className="h-auto w-[140px] lg:w-[184px]"
+          />
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 gap-y-7 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:grid-rows-[auto_1fr] lg:gap-x-16">
+          <div className="lg:col-start-1 lg:row-start-1">
+            <h1 id="lp12-titulo" className="text-[var(--natal-cream)]">
+              <span className="natal-offer">{renderItalics(title.marked, "natal-offer-italic")}</span>{" "}
+              <span className="natal-offer-rest">{title.after.trim()}</span>
+            </h1>
+          </div>
+
+          <h2 className="order-3 max-w-[520px] text-[16px] leading-[1.6] font-normal text-[var(--natal-cream-soft)] lg:order-none lg:col-start-1 lg:row-start-2 lg:text-[18px]">
             {hero.subtitle}
           </h2>
-        </div>
 
-        <div className="mt-1 w-full justify-self-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:max-w-[460px]">
-          <NatalGift variant={variant} fields={fields} submitLabel={cta} />
-        </div>
-
-        <div className="mt-6 lg:col-start-1 lg:row-start-2 lg:mt-12 lg:border-t lg:border-[rgba(201,153,90,0.35)] lg:pt-9">
-          <h3 className="natal-eyebrow">{hero.bonusTitle}</h3>
-          <ul className="mt-4 flex flex-col gap-3.5">
-            {hero.bonus.map((b) => (
-              <li
-                key={b}
-                className="flex items-start gap-3 text-[15px] leading-[1.5] text-[var(--natal-cream)] lg:text-[17px]"
-              >
-                <Check aria-hidden="true" className="mt-0.5 h-[22px] w-[22px] shrink-0 text-[var(--natal-gold)]" />
-                {b}
-              </li>
-            ))}
-          </ul>
+          <div className="order-2 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+            <NatalGift variant={variant} fields={fields} submitLabel={cta} />
+          </div>
         </div>
       </div>
     </section>

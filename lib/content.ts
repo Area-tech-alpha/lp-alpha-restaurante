@@ -421,7 +421,8 @@ export const content = {
 
   // lp-12 (layout "natal"). Copy literal. Imagens centralizadas aqui; cores e
   // fontes no bloco [data-theme="natal"] de app/globals.css.
-  // hero.title: *asteriscos* só marcam o marca-texto amarelo, não mudam o texto.
+  // Marcadores só de visual (não aparecem no texto): *oferta/valor* em destaque e
+  // _trecho_ em itálico Playfair.
   natal: {
     meta: {
       title: "Oferta de Natal da Alpha",
@@ -433,7 +434,7 @@ export const content = {
     hero: {
       chapeu: "OFERTA DE NATAL DA ALPHA · ATÉ 21/12",
       title:
-        "*Vamos trabalhar 1 mês de graça* para você vender ainda mais em dezembro e começar 2027 vendendo mais do que no janeiro passado.",
+        "*Vamos trabalhar 1 mês _de graça_* para você vender ainda mais em dezembro e começar 2027 vendendo mais do que no janeiro passado.",
       subtitle:
         "A gente monta um plano de ação de Natal para o seu restaurante: promove os produtos certos para trazer cliente novo em dezembro e transformar esse cliente em cliente fiel o ano todo.",
       bonusTitle: "Você ainda leva:",
@@ -443,7 +444,7 @@ export const content = {
       ],
     },
     objecoes: {
-      title: "Dezembro é o único mês em que começar o marketing não pesa no seu caixa.",
+      title: "Dezembro é o único mês em que começar o marketing _não pesa no seu caixa_.",
       paragraphs: [
         "Se o seu dezembro está cheio, é agora que tem mais gente para conhecer o seu restaurante e voltar em janeiro, quando o movimento cai para todo mundo.",
         "E se o ano foi apertado e ainda tem 13º para pagar, o primeiro mês não sai do seu bolso.",
@@ -451,20 +452,22 @@ export const content = {
       ],
     },
     pizzaria: {
-      title: "A gente abriu uma pizzaria em dezembro e, em 15 dias, ela já tinha passado de R$ 100 mil.",
+      title: "A gente abriu uma pizzaria em dezembro e, em 15 dias, ela já tinha passado de *R$ 100 mil*.",
       paragraphs: [
-        "A Alpha's Pizzaria começou em dezembro de 2025, só no delivery, com combos no cardápio digital e ações para fazer as pessoas conhecerem a casa, e fechou o primeiro mês com R$ 228 mil de faturamento.",
+        "A Alpha's Pizzaria começou em dezembro de 2025, só no delivery, com combos no cardápio digital e ações para fazer as pessoas conhecerem a casa, e fechou o primeiro mês com *R$ 228 mil* de faturamento.",
         "É essa mesma estratégia que a gente adapta para a sua hamburgueria, o seu japonês ou a sua pizzaria.",
         "O cardápio digital que roda lá é o CardápioWeb, e 1 mês dele entra de bônus para você.",
       ],
+      // Legendas dos valores: trechos da própria copy acima.
+      statCaptions: ["em 15 dias", "primeiro mês"],
     },
     depoimentos: {
-      title: "Desconfiar de agência é normal. Por isso, quem fala aqui são os clientes.",
+      title: "Desconfiar de agência é normal. Por isso, _quem fala aqui são os clientes._",
     },
     fechamento: {
       // title + titleHighlight formam a mesma frase de antes; o destaque vai em dourado itálico.
       title: "Em janeiro, todo mundo promete que agora vai.",
-      titleHighlight: "Você pode chegar lá já vendendo.",
+      titleHighlight: "Você pode chegar lá _já vendendo_.",
       paragraphs: [
         "Até 21/12, o primeiro mês é por nossa conta e o CardápioWeb vem junto.",
         "Preencha o formulário e, em até 1 minuto, alguém do nosso time comercial chama você para marcar a sua consultoria gratuita.",

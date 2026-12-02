@@ -51,51 +51,64 @@
   --lp-hero-bg: #000000;
 }
 
-/* lp-12 (Oferta de Natal): vinho + creme + dourado (fita de cetim), amarelo só no CTA.
-   Creme #F6E3CB sobre o vinho mais claro (#8E0D12) dá ~8:1. */
+/* lp-12 (Oferta de Natal) — Manual NatalAlpha v1.1. Base vermelha #B81717, bordô
+   #4C0000 (→ #200303), creme #FFF1D8 (→ #DECCAA), CTA #F7B528, champagne #C5A36A.
+   Sem verde. Creme sobre #B81717 dá ~5,5:1; sobre #4C0000, ~15:1. */
 [data-theme="natal"] {
-  --natal-wine-1: #8E0D12;
-  --natal-wine-2: #5A0408;
-  --natal-wine-3: #2E0103;
-  --natal-cream: #F6E3CB;
-  --natal-cream-soft: rgba(246, 227, 203, .92);
-  --natal-gold: #E9C48B;
-  --natal-satin: #7A511F 0%, #E9C48B 18%, #F6E1B5 34%, #C9995A 55%, #F3D9A6 75%, #8E6330 100%;
-  --natal-title: #8E0D12;
+  --natal-red: #B81717;
+  --natal-red-hi: #C82222;
+  --natal-wine: #4C0000;
+  --natal-wine-deep: #200303;
+  --natal-cream: #FFF1D8;
+  --natal-cream-soft: rgba(255, 241, 216, .9);
+  --natal-cream-deep: #DECCAA;
+  --natal-champagne: #C5A36A;
+  --natal-champagne-hi: #E8D0A1;
+  --natal-champagne-lo: #94703E;
+  --natal-satin: #94703E 0%, #E8D0A1 18%, #F4E4C1 34%, #C5A36A 55%, #E8D0A1 75%, #94703E 100%;
+  --natal-title: var(--natal-red);
   --lp-white: #ffffff;
-  --lp-off: #ffffff;
-  --lp-panel: #FFFCF8;
-  --lp-ink: #2E1A1A;
-  --lp-text: #2E1A1A;
-  --lp-text-muted: #3A2A2A;
-  --lp-text-dim: #636363;
-  --lp-gold-1: #FFB703;
-  --lp-gold-2: #FFB703;
-  --lp-on-gold: #2A0002;
-  --lp-border: rgba(0, 0, 0, .1);
-  --lp-border-strong: rgba(0, 0, 0, .24);
-  --lp-border-gold: rgba(201, 153, 90, .55);
-  --lp-dark: var(--natal-wine-3);
-  --lp-hero-bg: var(--natal-wine-3);
+  --lp-off: var(--natal-cream);
+  --lp-panel: #FFFAF0;
+  --lp-ink: #2A0A06;
+  --lp-text: #2A0A06;
+  --lp-text-muted: #4C0000;
+  --lp-text-dim: #6B5440;
+  --lp-gold-1: #F7B528;
+  --lp-gold-2: #F7B528;
+  --lp-on-gold: var(--natal-wine);
+  --lp-border: rgba(76, 0, 0, .12);
+  --lp-border-strong: rgba(76, 0, 0, .24);
+  --lp-border-gold: rgba(197, 163, 106, .55);
+  --lp-dark: var(--natal-wine-deep);
+  --lp-hero-bg: var(--natal-wine);
   --font-clash-display: var(--font-playfair);
-  --font-general-sans: var(--font-inter);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  --font-general-sans: var(--font-manrope);
+  --font-inter: var(--font-manrope);
+  font-family: var(--font-manrope), system-ui, sans-serif;
   color: var(--lp-text);
 }
 
-/* Fundo vinho: radial #8E0D12 → #5A0408 → #2E0103 com um brilho avermelhado no alto. */
-[data-theme="natal"] .natal-red {
-  background-color: var(--natal-wine-3);
+/* "Cinematic Red": radial claro no centro, bordas escurecidas + vinheta. */
+[data-theme="natal"] .natal-cinematic {
+  background-color: var(--natal-wine);
   background-image:
-    radial-gradient(ellipse 70% 60% at 28% 22%, rgba(214, 60, 60, .22) 0%, rgba(214, 60, 60, 0) 60%),
-    radial-gradient(ellipse 120% 90% at 50% 35%, var(--natal-wine-1) 0%, var(--natal-wine-2) 48%, var(--natal-wine-3) 100%);
+    radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgba(32, 3, 3, .55) 100%),
+    radial-gradient(ellipse 75% 70% at 52% 48%, var(--natal-red-hi) 0%, var(--natal-red) 32%, #7E0909 66%, var(--natal-wine) 100%);
   color: var(--natal-cream);
 }
-
-/* Seções claras (branco / .natal-gray #F6F6F6): títulos vinho, texto #3A2A2A (~13:1). */
-[data-theme="natal"] .natal-light {
-  --lp-off: #ffffff;
-  background-color: var(--lp-off);
+/* Bordô: #4C0000 → #200303. */
+[data-theme="natal"] .natal-burgundy {
+  --natal-title: var(--natal-cream);
+  background-color: var(--natal-wine-deep);
+  background-image: radial-gradient(ellipse 90% 80% at 30% 20%, var(--natal-wine) 0%, var(--natal-wine-deep) 100%);
+  color: var(--natal-cream);
+}
+/* Creme: #FFF1D8 → #DECCAA bem suave. Título vermelho (~5,5:1), texto #2A0A06. */
+[data-theme="natal"] .natal-ivory {
+  --lp-off: var(--natal-cream);
+  background-color: var(--natal-cream);
+  background-image: radial-gradient(ellipse 100% 90% at 50% 30%, var(--natal-cream) 55%, #F3E3C4 100%);
   color: var(--lp-text);
 }
 
@@ -260,47 +273,38 @@ body {
   color: transparent;
 }
 
-/* ───────── lp-12 (tema "natal") ───────── */
+/* ───────── lp-12 (tema "natal", Manual NatalAlpha v1.1) ───────── */
 
-/* Cronômetro: faixa vinho escura, creme, dígitos em Playfair com caixinha dourada. */
+/* Barra creme do topo: chapéu + contador em bordô (~15:1). */
 [data-theme="natal"] [role="timer"] {
-  background: var(--natal-wine-3);
-  color: var(--natal-cream);
-  border-bottom: 1px solid rgba(233, 196, 139, .35);
+  background: var(--natal-cream);
+  color: var(--natal-wine);
+  border-bottom: 1px solid rgba(76, 0, 0, .12);
 }
 [data-theme="natal"] [role="timer"] > div > span {
-  font-weight: 600;
-  letter-spacing: .2em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .18em;
 }
 [data-theme="natal"] [role="timer"] > div > div > div > span:first-child {
-  min-width: 40px;
-  padding: 4px 6px;
-  border: 1px solid rgba(233, 196, 139, .4);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, .05);
   font-family: var(--font-playfair), Georgia, serif;
-  font-size: 20px;
+  font-size: 26px;
+  font-weight: 700;
   font-variant-numeric: lining-nums tabular-nums;
-  text-align: center;
 }
-[data-theme="natal"] [role="timer"] > div > div > div > span:last-child {
-  color: rgba(246, 227, 203, .75);
-}
+[data-theme="natal"] [role="timer"] > div > div > div > span:last-child { font-size: 9px; }
 
-/* lp-12, só celular: cronômetro compacto e form só com placeholder, para o topo do
-   form aparecer na primeira tela (~390x700). Campos com 52px e fonte 16px (sem zoom no iOS).
-   Escopado no tema "natal" para não mexer no form compartilhado das outras LPs. */
+/* Celular: barra compacta e form só com placeholder (rótulo segue para leitor de
+   tela), para o topo do form aparecer em 390x700. Campos 52px / fonte 16px. */
 @media (max-width: 639px) {
   [data-theme="natal"] [role="timer"] { padding-block: 6px; }
   [data-theme="natal"] [role="timer"] > div { gap: 4px; }
   [data-theme="natal"] [role="timer"] > div > span { font-size: 10px; letter-spacing: .12em; }
-  [data-theme="natal"] [role="timer"] > div > div { gap: 10px; }
-  [data-theme="natal"] [role="timer"] > div > div > div { min-width: 0; }
-  [data-theme="natal"] [role="timer"] > div > div > div > span:first-child { min-width: 30px; padding: 2px 4px; font-size: 16px; }
+  [data-theme="natal"] [role="timer"] > div > div { gap: 14px; }
+  [data-theme="natal"] [role="timer"] > div > div > div > span:first-child { font-size: 19px; }
   [data-theme="natal"] [role="timer"] > div > div > div > span:last-child { margin-top: 2px; font-size: 8px; }
 
   [data-theme="natal"] #formulario form { gap: 8px; }
-  /* Rótulos ocultos só visualmente (seguem para leitor de tela); o placeholder identifica o campo. */
   [data-theme="natal"] #formulario label {
     position: absolute;
     width: 1px;
@@ -313,171 +317,306 @@ body {
     border: 0;
   }
   [data-theme="natal"] #formulario input,
-  [data-theme="natal"] #formulario select {
-    height: 52px;
-    padding-block: 0;
-    font-size: 16px;
-  }
+  [data-theme="natal"] #formulario select { height: 52px; padding-block: 0; font-size: 16px; }
   [data-theme="natal"] #formulario .phone-input-wrapper { align-items: stretch; }
   [data-theme="natal"] #formulario .phone-input-wrapper button { height: 52px; padding-block: 0; }
-  [data-theme="natal"] #formulario button[type="submit"] { min-height: 56px; margin-top: 10px; font-size: 14px; letter-spacing: .02em; }
+  [data-theme="natal"] #formulario button[type="submit"] { min-height: 56px; margin-top: 10px; font-size: 14px; letter-spacing: .02em; white-space: nowrap; }
 }
-
-/* lp-12, desktop: campos 52px, rótulos 13px, botão 60px. */
 @media (min-width: 640px) {
-  [data-theme="natal"] #formulario label { font-size: 13px; }
+  [data-theme="natal"] #formulario label { font-size: 12px; }
   [data-theme="natal"] #formulario input:not([type="radio"]),
   [data-theme="natal"] #formulario select,
-  [data-theme="natal"] #formulario .phone-input-wrapper .PhoneInputInput {
-    height: 52px;
-    padding-block: 0;
-    font-size: 16px;
-  }
-  [data-theme="natal"] #formulario .phone-input-wrapper button { height: 52px; }
-  [data-theme="natal"] #formulario button[type="submit"] {
-    min-height: 60px;
-    margin-top: 16px;
-    font-size: 16px;
-  }
+  [data-theme="natal"] #formulario .phone-input-wrapper .PhoneInputInput { height: 48px; padding-block: 0; font-size: 16px; }
+  [data-theme="natal"] #formulario .phone-input-wrapper button { height: 48px; }
+  [data-theme="natal"] #formulario button[type="submit"] { min-height: 56px; margin-top: 12px; font-size: 15px; letter-spacing: .02em; white-space: nowrap; }
 }
 
-/* Card do form: branco, campos creme-claro, rótulos #4A2A2A (~12:1). Foco no dourado
-   escuro da fita (#8E6330, ~5:1 no branco); o #C9995A do design fica abaixo de 3:1. */
+/* Card creme do form. Rótulos bordô 600–700; campos #FFFAF0 com borda #DECCAA;
+   foco champagne escuro #94703E (~4,5:1 no creme). */
 [data-theme="natal"] .natal-form {
-  --lp-panel: #FFFCF8;
-  --lp-text: #2E1A1A;
-  --lp-text-muted: #4A2A2A;
-  --lp-text-dim: #636363;
-  --lp-border: #DCCAB4;
+  --lp-panel: #FFFAF0;
+  --lp-text: #2A0A06;
+  --lp-text-muted: var(--natal-wine);
+  --lp-text-dim: #6B5440;
+  --lp-border: var(--natal-cream-deep);
   color: var(--lp-text);
 }
+[data-theme="natal"] #formulario label { font-weight: 700; }
 [data-theme="natal"] .natal-form input,
 [data-theme="natal"] .natal-form select,
-[data-theme="natal"] .natal-form .phone-input-wrapper button { border-radius: 8px; }
+[data-theme="natal"] .natal-form .phone-input-wrapper button { border-radius: 6px; }
 [data-theme="natal"] .natal-form input:focus,
 [data-theme="natal"] .natal-form select:focus,
 [data-theme="natal"] .natal-form .phone-input-wrapper .PhoneInputInput:focus,
 [data-theme="natal"] .natal-form .phone-input-wrapper button:focus {
-  border-color: #8E6330;
-  outline: 2px solid #8E6330;
+  border-color: var(--natal-champagne-lo);
+  outline: 2px solid var(--natal-champagne-lo);
   outline-offset: 1px;
   box-shadow: none;
+  background-color: #ffffff;
 }
 
-/* CTA amarelo (#FFB703, hover #FFC533) com texto #2A0002 (~11:1). */
+/* CTA: degradê #FFD164 → #E69A13 com texto bordô #4C0000 (≥7:1). */
 [data-theme="natal"] .natal-cta,
 [data-theme="natal"] #formulario button[type="submit"] {
-  border-radius: 10px;
-  background-color: #FFB703;
-  background-image: none;
-  color: #2A0002;
-  font-family: var(--font-inter), system-ui, sans-serif;
+  border-radius: 8px;
+  background-color: #F7B528;
+  background-image: linear-gradient(180deg, #FFD164 0%, #F7B528 55%, #E69A13 100%);
+  color: var(--natal-wine);
+  font-family: var(--font-manrope), system-ui, sans-serif;
   font-weight: 700;
-  letter-spacing: .06em;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
-  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+  letter-spacing: .04em;
+  box-shadow: 0 8px 20px rgba(32, 3, 3, .22);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
 }
 [data-theme="natal"] .natal-cta:hover,
 [data-theme="natal"] #formulario button[type="submit"]:hover:not(:disabled) {
-  background-color: #FFC533;
+  filter: brightness(1.05);
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(255, 183, 3, .35);
+  box-shadow: 0 12px 26px rgba(230, 154, 19, .35);
 }
 
-/* Marca "NatalAlpha" em texto (Playfair): Natal itálico 500, Alpha 800. */
-.natal-wordmark {
+/* Oferta monumental do H1: "Vamos trabalhar 1 mês de graça" em Playfair 800, o
+   resto do mesmo H1 menor em Manrope 700. */
+[data-theme="natal"] .natal-offer {
+  display: block;
   font-family: var(--font-playfair), Georgia, serif;
-  line-height: 1;
-  letter-spacing: -.01em;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: .98;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  color: var(--natal-cream);
 }
-.natal-wordmark i { font-style: italic; font-weight: 500; }
-.natal-wordmark b { font-weight: 800; }
+[data-theme="natal"] .natal-offer-italic {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--natal-champagne-hi);
+}
+[data-theme="natal"] .natal-offer-rest {
+  display: block;
+  margin-top: 16px;
+  max-width: 520px;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+@media (min-width: 1024px) {
+  [data-theme="natal"] .natal-offer { font-size: clamp(88px, 7.4vw, 112px); line-height: .95; }
+  [data-theme="natal"] .natal-offer-rest { margin-top: 24px; font-size: 21px; }
+}
 
-[data-theme="natal"] .natal-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--natal-gold);
-}
-[data-theme="natal"] .natal-eyebrow::before {
-  content: "";
-  flex: 0 0 28px;
-  height: 1px;
-  background: #C9995A;
-  opacity: .8;
-}
-
+/* Títulos e textos das seções 2–5 (H2 28–34 / 44–56; corpo 16 / 18). */
 [data-theme="natal"] .natal-section-title {
   margin: 0 0 22px;
   font-family: var(--font-playfair), Georgia, serif;
   font-size: 30px;
-  font-weight: 700;
-  line-height: 1.16;
+  font-weight: 600;
+  line-height: 1.15;
   letter-spacing: -.01em;
+  text-wrap: balance;
   color: var(--natal-title);
 }
 [data-theme="natal"] .natal-section-text {
   margin: 0 0 14px;
   font-size: 16px;
-  line-height: 1.6;
-  color: #3A2A2A;
+  line-height: 1.65;
+}
+[data-theme="natal"] .natal-ivory .natal-section-text { color: #3A1410; }
+[data-theme="natal"] .natal-burgundy .natal-section-text { color: var(--natal-cream-soft); }
+@media (min-width: 768px) {
+  [data-theme="natal"] .natal-section-title { margin-bottom: 30px; font-size: clamp(44px, 3.9vw, 54px); }
+  [data-theme="natal"] .natal-section-text { margin-bottom: 18px; font-size: 18px; }
+}
+/* Itálico de destaque (Playfair 400) nos títulos. */
+[data-theme="natal"] .natal-title-italic { font-style: italic; font-weight: 400; }
+[data-theme="natal"] .natal-cinematic .natal-title-italic,
+[data-theme="natal"] .natal-burgundy .natal-title-italic { color: var(--natal-champagne-hi); }
+
+/* Bônus: "Você ainda leva:" (H3 da escala), valor monumental e destaque do CardápioWeb. */
+[data-theme="natal"] .natal-eyebrow-title {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--natal-champagne-hi);
+}
+[data-theme="natal"] .natal-bonus-value {
+  margin-top: 6px;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.02em;
+  font-variant-numeric: lining-nums;
+  color: var(--natal-cream);
+}
+[data-theme="natal"] .natal-bonus-word {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--natal-red);
+}
+[data-theme="natal"] .natal-stat-value {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  color: var(--natal-champagne-hi);
 }
 @media (min-width: 768px) {
-  [data-theme="natal"] .natal-eyebrow { font-size: 12px; }
-  [data-theme="natal"] .natal-section-title { margin-bottom: 30px; font-size: clamp(32px, 3.4vw, 46px); }
-  [data-theme="natal"] .natal-section-text { margin-bottom: 18px; font-size: 19px; }
+  [data-theme="natal"] .natal-eyebrow-title { font-size: 30px; }
+  [data-theme="natal"] .natal-bonus-value { font-size: clamp(96px, 9vw, 128px); }
+  [data-theme="natal"] .natal-stat-value { font-size: clamp(80px, 7vw, 104px); }
 }
+/* Cores dos bônus conforme o fundo (alternância vermelho → creme). */
+[data-theme="natal"] .natal-ivory .natal-eyebrow-title,
+[data-theme="natal"] .natal-ivory .natal-bonus-value { color: var(--natal-red); }
+[data-theme="natal"] .natal-cinematic .natal-bonus-word { color: var(--natal-champagne-hi); }
 
-[data-theme="natal"] .natal-gray { --lp-off: #F6F6F6; background-color: #F6F6F6; }
-
-/* ── Presente no form ──
-   Camadas: fita vertical (z0, atrás do card) → card (z2) → fita horizontal (z3,
-   só na faixa do padding de cima do card) → laço (z4, acima do card, também só no
-   padding). Nada disso recebe clique nem chega ao primeiro rótulo/campo. */
-.natal-gift {
+/* Faixa de cetim "NatalAlpha ✦": reta, de borda a borda, loop sem salto (60s). */
+.natal-ribbon {
   position: relative;
-  padding-top: 50px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 48px;
+  overflow: hidden;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 20px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--natal-wine);
 }
-.natal-vband,
-.natal-hband,
-.natal-bow { pointer-events: none; }
-.natal-vband {
+.natal-ribbon i { font-style: italic; font-weight: 500; }
+.natal-ribbon b { font-weight: 800; }
+.natal-satin-h {
+  background: linear-gradient(180deg, var(--natal-satin));
+  box-shadow: inset 0 1.5px 0 rgba(110, 74, 28, .6), inset 0 -1.5px 0 rgba(110, 74, 28, .6);
+}
+@media (min-width: 1024px) { .natal-ribbon { height: 56px; font-size: 24px; } }
+.natal-marquee { display: flex; width: max-content; animation: natal-marquee 60s linear infinite; }
+@keyframes natal-marquee { to { transform: translateX(-50%); } }
+
+[data-theme="natal"] .natal-ivory-deep { background-image: linear-gradient(180deg, var(--natal-cream) 0%, #F6E6C8 100%); }
+
+/* Vídeos sem selos nem legendas (não estão na copy). */
+[data-theme="natal"] .natal-videos h3,
+[data-theme="natal"] .natal-videos h3 + span { display: none; }
+
+/* Símbolo da Alpha gigante e quase invisível no fundo (decorativo). */
+.natal-mark-bg {
   position: absolute;
-  left: 50%;
-  top: 16px;
-  bottom: -40px;
-  width: 34px;
-  margin-left: -17px;
   z-index: 0;
-  background: linear-gradient(90deg, var(--natal-satin));
-  box-shadow:
-    inset 1.5px 0 0 rgba(110, 74, 28, .7), inset -1.5px 0 0 rgba(110, 74, 28, .7),
-    inset 4px 0 0 rgba(255, 240, 210, .22), inset -4px 0 0 rgba(255, 240, 210, .22),
-    0 0 24px rgba(0, 0, 0, .35);
-  /* No celular a fita some logo abaixo do card, para não passar por trás dos bônus. */
-  -webkit-mask-image: linear-gradient(#000 calc(100% - 40px), transparent);
-  mask-image: linear-gradient(#000 calc(100% - 40px), transparent);
-  transition: transform 1.1s cubic-bezier(.55, 0, .85, .35);
+  color: var(--natal-cream);
+  opacity: .05;
+  pointer-events: none;
 }
-.natal-gift-box {
-  position: relative;
-  z-index: 2;
-  perspective: 1600px;
+.natal-mark-hero { top: 3%; left: 50%; height: 94%; width: auto; transform: translateX(-50%); }
+.natal-mark-section { top: 50%; right: -4%; height: 110%; width: auto; transform: translateY(-50%); }
+
+/* Objetos (presente, laço) com flutuação sutil. */
+.natal-object { pointer-events: none; animation: natal-float 8s ease-in-out infinite alternate; }
+.natal-object img { display: block; width: 100%; height: auto; }
+@keyframes natal-float { from { translate: 0 -6px; } to { translate: 0 6px; } }
+
+/* Presente da dobra: celular, no fim do hero (abaixo do H2); desktop, centro, cortado
+   pela base e atrás do card. */
+.natal-hero-presente {
+  position: absolute;
+  right: -20px;
+  bottom: -40px;
+  z-index: 1;
+  width: 230px;
+  transition: opacity .8s ease, scale .8s cubic-bezier(.5, 0, .75, 1);
 }
+/* Entre 1024 e 1279px não há espaço sem passar por trás do H1/H2: some. A partir de
+   1280px fica ancorado sob o card (à direita), como no REF. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .natal-hero-presente { display: none; }
+}
+@media (min-width: 1280px) {
+  .natal-hero-presente { right: max(170px, calc(50% - 470px)); bottom: -140px; width: 480px; }
+}
+
+/* Bônus: no celular o objeto fica acima do texto (em fluxo); no desktop, ao lado. */
+.natal-bonus-presente,
+.natal-bonus-laco { position: relative; z-index: 1; margin: 0 auto 20px; width: 190px; }
+@media (min-width: 1024px) {
+  .natal-bonus-presente,
+  .natal-bonus-laco { position: absolute; top: 50%; margin: -180px 0 0; }
+  .natal-bonus-presente { right: max(40px, calc(50% - 610px)); width: 380px; }
+  .natal-bonus-laco { left: max(40px, calc(50% - 610px)); width: 340px; margin-top: -170px; }
+}
+
+/* Fita de cetim: aparece no scroll, ondula ±2deg e tem brilho só dentro do PNG. */
+.natal-fita { position: absolute; z-index: 1; pointer-events: none; }
+.natal-fita img { display: block; width: 100%; height: auto; }
+.natal-fita-wave { position: relative; animation: natal-wave 9s ease-in-out infinite alternate; }
+@keyframes natal-wave {
+  from { transform: translateY(-4px) rotate(-2deg); }
+  to { transform: translateY(4px) rotate(2deg); }
+}
+.natal-fita-sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask: var(--natal-mask) center / 100% 100% no-repeat;
+  mask: var(--natal-mask) center / 100% 100% no-repeat;
+}
+.natal-fita-sheen::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -70%;
+  width: 45%;
+  background: linear-gradient(100deg, rgba(255, 246, 228, 0), rgba(255, 246, 228, .5), rgba(255, 246, 228, 0));
+  animation: natal-sheenx 9s ease-in-out infinite;
+}
+/* Anda de 0 a 70% do ciclo e fica parado até 100%. */
+@keyframes natal-sheenx { 0% { transform: translateX(0); } 70%, 100% { transform: translateX(420%); } }
+
+/* Só onde há margem lateral sobrando, longe do texto. */
+.natal-hero-fita { left: -110px; top: 260px; width: 210px; display: none; }
+.natal-close-fita { left: -70px; top: 8%; width: 230px; display: none; }
+@media (min-width: 1024px) { .natal-hero-fita { display: block; } }
+
+/* Bola de veludo pendurada, cortada na borda direita; balança a partir do topo. */
+.natal-bola {
+  position: absolute;
+  right: -40px;
+  top: -70px;
+  z-index: 1;
+  width: 190px;
+  display: none;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  animation: natal-sway 7s ease-in-out infinite alternate;
+}
+.natal-bola img { display: block; width: 100%; height: auto; }
+@keyframes natal-sway { from { rotate: -3deg; } to { rotate: 3deg; } }
+@media (min-width: 1280px) {
+  .natal-close-fita,
+  .natal-bola { display: block; }
+}
+
+/* ── Card do form com o cartão de obrigado por trás ── */
+.natal-gift { position: relative; z-index: 2; perspective: 1600px; }
 .natal-cover {
   position: relative;
   z-index: 2;
-  padding: 60px 18px 20px;
-  border-radius: 14px;
-  background: #ffffff;
-  box-shadow: 0 30px 60px rgba(20, 0, 2, .55), 0 0 0 1px rgba(201, 153, 90, .35);
+  padding: 22px 18px;
+  border-radius: 16px;
+  background: var(--natal-cream);
+  box-shadow: 0 30px 60px rgba(32, 3, 3, .45), 0 0 0 1px rgba(197, 163, 106, .4);
   transform-origin: left center;
   transition: transform 1s cubic-bezier(.4, 0, .2, 1), opacity .35s ease .75s;
 }
+@media (min-width: 1024px) { .natal-cover { padding: 30px 28px 28px; } }
 .natal-inside {
   position: absolute;
   inset: 0;
@@ -488,213 +627,29 @@ body {
   justify-content: center;
   gap: 18px;
   padding: 40px 28px;
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--natal-cream);
-  box-shadow: inset 0 0 0 12px var(--natal-cream), inset 0 0 0 13px #C9995A, 0 30px 60px rgba(20, 0, 2, .55);
+  box-shadow: inset 0 0 0 12px var(--natal-cream), inset 0 0 0 13px var(--natal-champagne), 0 30px 60px rgba(32, 3, 3, .45);
   text-align: center;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition: opacity .6s ease .25s, visibility 0s linear .85s;
 }
-.natal-divider {
-  display: block;
-  width: 130px;
-  height: 1px;
-  background: #C9995A;
-}
-.natal-hband {
-  position: absolute;
-  left: -12px;
-  right: -12px;
-  top: 35px;
-  height: 30px;
-  z-index: 3;
-  background: linear-gradient(180deg, var(--natal-satin));
-  box-shadow:
-    inset 0 1.5px 0 rgba(110, 74, 28, .7), inset 0 -1.5px 0 rgba(110, 74, 28, .7),
-    inset 0 4px 0 rgba(255, 240, 210, .22), inset 0 -4px 0 rgba(255, 240, 210, .22),
-    0 6px 14px rgba(0, 0, 0, .28);
-  transition: transform .75s cubic-bezier(.6, 0, .8, .4), opacity .75s ease;
-}
-.natal-bow {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  z-index: 4;
-  width: 150px;
-  height: auto;
-  margin-left: -75px;
-  overflow: visible;
-  filter: drop-shadow(0 8px 10px rgba(30, 0, 2, .45));
-}
-@media (min-width: 1024px) {
-  .natal-gift { padding-top: 66px; }
-  .natal-vband {
-    top: -600px;
-    bottom: -900px;
-    width: 42px;
-    margin-left: -21px;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .natal-cover { padding: 78px 32px 30px; }
-  .natal-hband { top: 48px; height: 36px; }
-  .natal-bow { width: 200px; margin-left: -100px; }
-}
+.natal-divider { display: block; width: 120px; height: 1px; background: var(--natal-champagne); }
 
-/* Brilho lento da fita: anda de 0 a 70% do ciclo e fica parado até 100%. */
-.natal-sheen {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.natal-sheen::after {
-  content: "";
-  position: absolute;
-  top: -20%;
-  bottom: -20%;
-  left: -70%;
-  width: 45%;
-  background: linear-gradient(100deg, rgba(255, 246, 228, 0), rgba(255, 246, 228, .4), rgba(255, 246, 228, 0));
-  animation: natal-sheenx 9s ease-in-out infinite;
-}
-.natal-sheen-v::after {
-  left: -20%;
-  right: -20%;
-  top: -60%;
-  bottom: auto;
-  width: auto;
-  height: 35%;
-  background: linear-gradient(170deg, rgba(255, 246, 228, 0), rgba(255, 246, 228, .4), rgba(255, 246, 228, 0));
-  animation-name: natal-sheeny;
-}
-@keyframes natal-sheenx { 0% { transform: translateX(0); } 70%, 100% { transform: translateX(420%); } }
-@keyframes natal-sheeny { 0% { transform: translateY(0); } 70%, 100% { transform: translateY(520%); } }
-.natal-svsheen {
-  transform-box: fill-box;
-  animation: natal-svsheen 9s ease-in-out infinite;
-}
-@keyframes natal-svsheen { 0% { transform: translateX(0); } 70%, 100% { transform: translateX(500%); } }
+/* Desembrulho (fases na .natal-hero): .s1 presente some (~0,8s), .s4 capa gira (~1s). */
+.natal-hero.s1 .natal-hero-presente { opacity: 0; scale: .85; animation: none; }
+.natal-hero.s4 .natal-cover { transform: rotateY(-165deg); opacity: 0; pointer-events: none; }
+.natal-hero.s4 .natal-inside { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .6s ease .25s, visibility 0s; }
 
-/* Laço: caudas balançam e loops "respiram" de leve (±2deg, alternate). */
-.natal-bow-tail-l,
-.natal-bow-tail-r,
-.natal-bow-loop-l,
-.natal-bow-loop-r,
-.natal-bow-knot {
-  transform-box: fill-box;
-  transition: transform .85s cubic-bezier(.5, 0, .75, 1), opacity .55s ease .35s;
-}
-.natal-bow-tail-l { transform-origin: 100% 0; animation: natal-swayL 6s ease-in-out infinite alternate; }
-.natal-bow-tail-r { transform-origin: 0 0; animation: natal-swayR 7s ease-in-out infinite alternate; }
-.natal-bow-loop-l { transform-origin: 100% 50%; animation: natal-breathL 8s ease-in-out infinite alternate; }
-.natal-bow-loop-r { transform-origin: 0 50%; animation: natal-breathR 8.5s ease-in-out infinite alternate; }
-.natal-bow-knot { transform-origin: 50% 50%; }
-@keyframes natal-swayL { from { transform: rotate(-1.5deg); } to { transform: rotate(2deg); } }
-@keyframes natal-swayR { from { transform: rotate(1.5deg); } to { transform: rotate(-2deg); } }
-@keyframes natal-breathL { from { transform: rotate(0) scale(1); } to { transform: rotate(-1.2deg) scale(1.015); } }
-@keyframes natal-breathR { from { transform: rotate(0) scale(1); } to { transform: rotate(1.2deg) scale(1.015); } }
-
-/* Desembrulho (fases cumulativas no .natal-gift), tempos do Main.dc.html:
-   s1 laço desfaz (~0,85s) · s2 fitas horizontais saem (~0,75s) ·
-   s3 fita vertical desce (~1,1s) · s4 capa gira e mostra o cartão (~1s). */
-.s1 .natal-bow-tail-l,
-.s1 .natal-bow-tail-r,
-.s1 .natal-bow-loop-l,
-.s1 .natal-bow-loop-r { animation: none; }
-.s1 .natal-bow-loop-l { transform: translate(-46px, 80px) rotate(-55deg); opacity: 0; }
-.s1 .natal-bow-loop-r { transform: translate(46px, 80px) rotate(55deg); opacity: 0; }
-.s1 .natal-bow-tail-l { transform: translate(-14px, 150px) rotate(18deg); opacity: 0; }
-.s1 .natal-bow-tail-r { transform: translate(14px, 160px) rotate(-18deg); opacity: 0; }
-.s1 .natal-bow-knot { transform: scale(1.5, .4); opacity: 0; }
-.s2 .natal-hband { transform: translateX(-135%); opacity: 0; }
-.s3 .natal-vband { transform: translateY(170%); }
-.s4 .natal-cover { transform: rotateY(-165deg); opacity: 0; pointer-events: none; }
-.s4 .natal-inside { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .6s ease .25s, visibility 0s; }
-
-/* Caixa de presente decorativa do hero e fita da seção 5: só em telas largas. */
-.natal-giftbox {
-  position: absolute;
-  right: -56px;
-  bottom: -34px;
-  z-index: 1;
-  width: 360px;
-  pointer-events: none;
-  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .5));
-}
-.natal-giftbox svg { display: block; width: 100%; height: auto; }
-.natal-s5rib {
-  position: absolute;
-  left: -440px;
-  top: -200px;
-  width: 1880px;
-  height: 900px;
-  overflow: visible;
-  pointer-events: none;
-}
-@media (max-width: 1060px) {
-  .natal-giftbox,
-  .natal-s5rib { display: none; }
-}
-
-/* Fita de cetim "NatalAlpha" entre o hero e a seção 2: inclinada, 60s por volta. */
-.natal-ribbon-wrap {
-  position: relative;
-  z-index: 5;
-  height: 80px;
-  margin-top: -34px;
-  overflow: hidden;
-  pointer-events: none;
-}
-.natal-ribbon {
-  position: absolute;
-  left: -20px;
-  right: -20px;
-  top: 18px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  transform: rotate(-1.2deg);
-  font-family: var(--font-playfair), Georgia, serif;
-  font-size: 20px;
-  line-height: 1;
-  white-space: nowrap;
-  color: #2E0103;
-}
-.natal-ribbon i { font-style: italic; font-weight: 500; }
-.natal-ribbon b { font-weight: 800; }
-.natal-satin-h {
-  background: linear-gradient(180deg, var(--natal-satin));
-  box-shadow:
-    inset 0 1.5px 0 rgba(110, 74, 28, .7), inset 0 -1.5px 0 rgba(110, 74, 28, .7),
-    inset 0 4px 0 rgba(255, 240, 210, .22), inset 0 -4px 0 rgba(255, 240, 210, .22),
-    0 6px 14px rgba(0, 0, 0, .28);
-}
-@media (min-width: 1024px) {
-  .natal-ribbon-wrap { height: 96px; margin-top: -40px; }
-  .natal-ribbon { top: 22px; height: 52px; font-size: 24px; }
-}
-.natal-marquee {
-  display: flex;
-  width: max-content;
-  animation: natal-marquee 60s linear infinite;
-}
-@keyframes natal-marquee {
-  to { transform: translateX(-50%); }
-}
-
-/* Movimento reduzido: sem brilho, sem balanço, sem marquee e sem desembrulho. */
+/* Movimento reduzido: sem brilho, ondulação, flutuação, balanço nem desembrulho. */
 @media (prefers-reduced-motion: reduce) {
-  .natal-sheen::after,
-  .natal-svsheen { display: none; }
+  .natal-fita-sheen { display: none; }
+  .natal-fita-wave,
   .natal-marquee,
-  .natal-bow-tail-l,
-  .natal-bow-tail-r,
-  .natal-bow-loop-l,
-  .natal-bow-loop-r { animation: none; }
-  .natal-gift *,
-  .natal-gift { transition: none !important; }
+  .natal-object,
+  .natal-bola { animation: none; }
+  .natal-hero *,
+  .natal-gift * { transition: none !important; }
 }
