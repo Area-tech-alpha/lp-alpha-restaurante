@@ -5,15 +5,6 @@ export type BlackFridayDepoimento = {
   resultado: string;
 };
 
-// Vídeo de depoimento real (enviado pelo Gabriel). Arquivos em public/lp-12;
-// o vídeo só baixa quando a pessoa clica (preload="none" + poster).
-export type NatalDepoimento = {
-  src: string;
-  poster: string;
-  nome: string;
-  restaurante: string;
-};
-
 export const content = {
   hero: {
     logoAlt: "Alpha Assessoria",
@@ -438,7 +429,7 @@ export const content = {
       ogImage: { url: "/lp-12/og-natal-alpha.jpg", alt: "Natal Alpha" },
     },
     cta: "QUERO MEU PRIMEIRO MÊS GRÁTIS",
-    logo: { src: "/lp-12/logo-natal-alpha-creme.png", alt: "Natal Alpha", width: 778, height: 160 },
+    logo: { src: "/lp-12/logo-natal-alpha-amarelo.png", alt: "Natal Alpha", width: 778, height: 160 },
     hero: {
       chapeu: "OFERTA DE NATAL DA ALPHA · ATÉ 21/12",
       title:
@@ -462,8 +453,6 @@ export const content = {
     },
     depoimentos: {
       title: "Desconfiar de agência é normal. Por isso, quem fala aqui são os clientes.",
-      // SÓ vídeos reais enviados pelo Gabriel. Lista vazia = seção oculta.
-      items: [] as readonly NatalDepoimento[],
     },
     fechamento: {
       title: "Em janeiro, todo mundo promete que agora vai. Você pode chegar lá já vendendo.",

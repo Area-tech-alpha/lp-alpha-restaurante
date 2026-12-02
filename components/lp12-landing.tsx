@@ -6,6 +6,7 @@ import Lp12Fechamento from "@/components/sections/lp12-fechamento";
 import Footer from "@/components/sections/footer";
 import Tracker from "@/components/analytics/tracker";
 import Clarity from "@/components/analytics/clarity";
+import NatalPattern from "@/components/ui/natal-pattern";
 import CountdownBar from "@/components/ui/countdown-bar";
 import type { Theme } from "@/lib/variants";
 import localFont from "next/font/local";
@@ -39,9 +40,11 @@ export default function Lp12Landing({
         <Tracker variant={variant} />
         <Clarity />
         <Lp12Hero variant={variant} />
+        <NatalPattern />
         <Lp12Objecoes />
         <Lp12Pizzaria />
         <Lp12Depoimentos />
+        <NatalPattern />
         <Lp12Fechamento />
       </main>
       <Footer />

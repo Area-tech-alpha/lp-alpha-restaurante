@@ -9,7 +9,7 @@ export default function Lp12Objecoes() {
       <div className="mx-auto max-w-[820px] text-center">
         <h2
           id="lp12-objecoes"
-          className="font-lp-display text-[clamp(1.6rem,3.6vw,2.5rem)] leading-[1.15] font-semibold text-lp-ink"
+          className="font-lp-display text-[clamp(1.6rem,3.6vw,2.5rem)] leading-[1.15] font-semibold text-lp-gold-1"
         >
           {c.title}
         </h2>
