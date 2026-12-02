@@ -10,13 +10,13 @@ const fields = {
   faturamento: { options: [...content.form.fields.faturamento.options].reverse() },
 };
 
-// *trecho* do título ganha o marca-texto amarelo (.natal-mark).
+// *trecho* do título fica amarelo e mais pesado; o resto, branco e mais leve.
 function renderTitle(text: string) {
   return text.split("*").map((part, i) =>
     i % 2 === 1 ? (
-      <mark key={i} className="natal-mark">
+      <strong key={i} className="font-bold text-[#FFB703]">
         {part}
-      </mark>
+      </strong>
     ) : (
       part
     )
@@ -31,24 +31,24 @@ export default function Lp12Hero({ variant }: { variant: string }) {
       aria-labelledby="lp12-titulo"
       className="natal-red relative overflow-hidden px-4 pt-3 pb-14 sm:px-6 md:pt-14 md:pb-20"
     >
-      <div className="relative mx-auto grid max-w-[1180px] grid-cols-1 gap-3 sm:gap-5 md:grid-cols-[1.1fr_1fr] md:gap-x-14 md:gap-y-8">
-        <div className="md:col-start-1 md:row-start-1 md:self-end">
+      <div className="relative mx-auto grid max-w-[1180px] grid-cols-1 gap-3 sm:gap-5 md:grid-cols-[1fr_1fr] md:gap-x-14 md:gap-y-8">
+        <div className="text-center md:col-start-1 md:row-start-1 md:self-end md:text-left">
           <Image
             src={logo.src}
             alt={logo.alt}
             width={logo.width}
             height={logo.height}
             priority
-            sizes="(min-width: 768px) 200px, 150px"
-            className="mb-2 h-auto w-[150px] md:mb-5 md:w-[200px]"
+            sizes="(min-width: 768px) 200px, 160px"
+            className="mx-auto mb-2 block h-auto w-[160px] md:mx-0 md:mb-5 md:w-[200px]"
           />
           <h1
             id="lp12-titulo"
-            className="font-lp-display text-[26px] leading-[1.2] font-semibold text-white sm:text-[32px] md:text-[clamp(2.4rem,3.4vw,3.4rem)] md:leading-[1.12]"
+            className="font-lp-display text-[26px] leading-[1.2] font-normal text-white sm:text-[32px] md:text-[clamp(2.4rem,3.4vw,3.4rem)] md:leading-[1.12]"
           >
             {renderTitle(hero.title)}
           </h1>
-          <h2 className="mt-3 max-w-[560px] text-[18px] leading-[1.45] font-normal text-white md:mt-5 md:text-[21px]">
+          <h2 className="mx-auto mt-3 max-w-[560px] text-[18px] md:mx-0 leading-[1.45] font-normal text-white md:mt-5 md:text-[21px]">
             {hero.subtitle}
           </h2>
         </div>
@@ -56,7 +56,7 @@ export default function Lp12Hero({ variant }: { variant: string }) {
         <div
           id="formulario"
           data-section="form"
-          className="natal-form scroll-mt-28 rounded-[22px] border border-lp-border bg-lp-white p-3 sm:p-[26px] md:col-start-2 md:row-span-2 md:row-start-1 md:self-center"
+          className="natal-form scroll-mt-28 rounded-[22px] border border-lp-border bg-lp-white p-3 sm:p-[26px] md:col-start-2 md:row-span-2 md:row-start-1 md:w-full md:max-w-[540px] md:self-center md:justify-self-end"
         >
           <LeadForm variant={variant} fields={fields} submitLabel={cta} />
         </div>
@@ -69,9 +69,9 @@ export default function Lp12Hero({ variant }: { variant: string }) {
             {hero.bonus.map((b) => (
               <li
                 key={b}
-                className="flex gap-2 rounded-xl border border-black/10 bg-white px-3 py-2.5 text-[14px] leading-[1.4] text-[#8B1A12] md:gap-3 md:rounded-2xl md:p-4 md:text-[15px] md:leading-[1.45]"
+                className="flex gap-2 text-left text-[15px] leading-[1.45] text-white md:gap-3 md:rounded-2xl md:border md:border-black/10 md:bg-white md:p-4 md:text-[#8B1A12]"
               >
-                <Check aria-hidden="true" className="mt-px h-4 w-4 shrink-0 text-[#8B1A12] md:mt-0.5 md:h-5 md:w-5" />
+                <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#FFB703] md:h-5 md:w-5 md:text-[#8B1A12]" />
                 {b}
               </li>
             ))}
