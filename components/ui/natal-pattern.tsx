@@ -18,7 +18,7 @@ export default function NatalPattern() {
   return (
     <div
       aria-hidden="true"
-      className="natal-pattern overflow-hidden bg-lp-gold-1 py-2 text-[28px] text-[#0A0A0A] select-none md:text-[36px]"
+      className="natal-pattern overflow-hidden bg-[#F7EEDF] py-2 text-[28px] text-[#8B1A12] select-none md:text-[36px]"
     >
       <div className="natal-marquee">
         <Half />

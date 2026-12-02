@@ -300,6 +300,27 @@ body {
   box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
 }
 
+/* Card do form branco sobre o hero vermelho. Placeholder #636363 dá ~5,4:1 no
+   campo #F5F5F5; foco no vermelho do Natal (o amarelo some no branco). */
+[data-theme="natal"] .natal-form {
+  --lp-white: #ffffff;
+  --lp-panel: #F5F5F5;
+  --lp-ink: #141005;
+  --lp-text: #1a1a1a;
+  --lp-text-muted: #3d3d3d;
+  --lp-text-dim: #636363;
+  --lp-border: rgba(0, 0, 0, .14);
+  --lp-border-strong: rgba(0, 0, 0, .28);
+  color: var(--lp-text);
+}
+[data-theme="natal"] .natal-form input:focus,
+[data-theme="natal"] .natal-form select:focus,
+[data-theme="natal"] .natal-form .phone-input-wrapper .PhoneInputInput:focus,
+[data-theme="natal"] .natal-form .phone-input-wrapper button:focus {
+  border-color: #8B1A12;
+  box-shadow: 0 0 0 3px rgba(139, 26, 18, .15);
+}
+
 /* Faixa decorativa com o padrão tipográfico do PSD. */
 .natal-pattern {
   font-family: var(--font-caslon), serif;

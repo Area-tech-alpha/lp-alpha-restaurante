@@ -43,7 +43,7 @@ export default function Lp12Hero({ variant }: { variant: string }) {
         <div
           id="formulario"
           data-section="form"
-          className="scroll-mt-28 rounded-[22px] border border-lp-border-gold bg-lp-white p-3 sm:p-[26px] md:col-start-2 md:row-span-2 md:row-start-1 md:self-center"
+          className="natal-form scroll-mt-28 rounded-[22px] border border-lp-border bg-lp-white p-3 sm:p-[26px] md:col-start-2 md:row-span-2 md:row-start-1 md:self-center"
         >
           <LeadForm variant={variant} fields={fields} submitLabel={cta} />
         </div>
