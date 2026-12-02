@@ -1,6 +1,6 @@
 import { content } from "@/lib/content";
 
-export type Theme = "gold" | "black";
+export type Theme = "gold" | "black" | "natal";
 
 export type Variant = {
   theme: Theme;
@@ -17,7 +17,7 @@ export type Variant = {
   // "agendamento": composição estilo Laquila (components/sections/agendamento-*)
   // + página /[variant]/agendamento. "black-friday": components/black-friday-landing.
   // Sem layout, usa a composição padrão.
-  layout?: "agendamento" | "black-friday";
+  layout?: "agendamento" | "black-friday" | "natal";
 };
 
 
@@ -82,6 +82,12 @@ export const variants = {
     headline: content.blackFriday.hero.title,
     countdown: { label: content.blackFriday.hero.chapeu, endsAt: "2026-11-27T23:59:59-03:00" },
     layout: "black-friday",
+  },
+  "lp-12": {
+    theme: "natal",
+    headline: content.natal.hero.title,
+    countdown: { label: content.natal.hero.chapeu, endsAt: "2026-12-21T23:59:59-03:00" },
+    layout: "natal",
   },
 } as const satisfies Record<string, Variant>;
 
