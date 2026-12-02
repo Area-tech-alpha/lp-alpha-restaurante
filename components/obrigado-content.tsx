@@ -2,6 +2,7 @@ import Image from "next/image";
 import YoutubePlayer from "@/components/ui/youtube-player";
 import { PageEvent } from "@/components/analytics/page-event";
 import Clarity from "@/components/analytics/clarity";
+import { content } from "@/lib/content";
 
 const VIDEO_ID = "Bp27LBpMAck";
 
@@ -25,15 +26,12 @@ export default function ObrigadoContent() {
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-16 text-center">
         <div className="w-full max-w-3xl space-y-8">
           <h1 className="font-heading font-bold text-4xl md:text-5xl leading-tight">
-            Cadastro{" "}
-            <span className="text-accent">Concluído!</span>
+            {content.obrigado.title}{" "}
+            <span className="text-accent">{content.obrigado.titleAccent}</span>
           </h1>
 
           <p className="text-text-muted font-body text-lg leading-relaxed max-w-2xl mx-auto">
-            Nos próximos minutos, o nosso time de especialistas entrará em contato
-            com você para entender melhor o seu negócio e saber se realmente
-            podemos te ajudar a acelerar suas vendas. Por enquanto conheça nossa
-            assessoria, através do vídeo abaixo:
+            {content.obrigado.text}
           </p>
 
           <hr className="border-accent/40" />

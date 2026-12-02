@@ -430,7 +430,6 @@ export const content = {
       ogImage: { url: "/lp-12/og-natal-alpha.jpg", alt: "Natal Alpha" },
     },
     cta: "QUERO MEU PRIMEIRO MÊS GRÁTIS",
-    logo: { src: "/lp-12/logo-natal-alpha-branco.png", alt: "Natal Alpha", width: 778, height: 160 },
     hero: {
       chapeu: "OFERTA DE NATAL DA ALPHA · ATÉ 21/12",
       title:
@@ -445,20 +444,39 @@ export const content = {
     },
     objecoes: {
       title: "Dezembro é o único mês em que começar o marketing não pesa no seu caixa.",
-      text: 'Se o seu dezembro está cheio, é agora que tem mais gente para conhecer o seu restaurante e voltar em janeiro, quando o movimento cai para todo mundo. E se o ano foi apertado e ainda tem 13º para pagar, o primeiro mês não sai do seu bolso. Deixar para o "ano que vem, agora vai" é começar do zero em janeiro, e pagando desde o primeiro dia.',
+      paragraphs: [
+        "Se o seu dezembro está cheio, é agora que tem mais gente para conhecer o seu restaurante e voltar em janeiro, quando o movimento cai para todo mundo.",
+        "E se o ano foi apertado e ainda tem 13º para pagar, o primeiro mês não sai do seu bolso.",
+        'Deixar para o "ano que vem, agora vai" é começar do zero em janeiro, e pagando desde o primeiro dia.',
+      ],
     },
     pizzaria: {
       title: "A gente abriu uma pizzaria em dezembro e, em 15 dias, ela já tinha passado de R$ 100 mil.",
-      text: "A Alpha's Pizzaria começou em dezembro de 2025, só no delivery, com combos no cardápio digital e ações para fazer as pessoas conhecerem a casa, e fechou o primeiro mês com R$ 228 mil de faturamento. É essa mesma estratégia que a gente adapta para a sua hamburgueria, o seu japonês ou a sua pizzaria. O cardápio digital que roda lá é o CardápioWeb, e 1 mês dele entra de bônus para você.",
-      logo: { src: "/lp-11/cardapio-web-logo.jpg", alt: "CardápioWeb", width: 810, height: 525 },
+      paragraphs: [
+        "A Alpha's Pizzaria começou em dezembro de 2025, só no delivery, com combos no cardápio digital e ações para fazer as pessoas conhecerem a casa, e fechou o primeiro mês com R$ 228 mil de faturamento.",
+        "É essa mesma estratégia que a gente adapta para a sua hamburgueria, o seu japonês ou a sua pizzaria.",
+        "O cardápio digital que roda lá é o CardápioWeb, e 1 mês dele entra de bônus para você.",
+      ],
     },
     depoimentos: {
       title: "Desconfiar de agência é normal. Por isso, quem fala aqui são os clientes.",
     },
     fechamento: {
-      title: "Em janeiro, todo mundo promete que agora vai. Você pode chegar lá já vendendo.",
-      text: "Até 21/12, o primeiro mês é por nossa conta e o CardápioWeb vem junto. Preencha o formulário e, em até 1 minuto, alguém do nosso time comercial chama você para marcar a sua consultoria gratuita.",
+      // title + titleHighlight formam a mesma frase de antes; o destaque vai em dourado itálico.
+      title: "Em janeiro, todo mundo promete que agora vai.",
+      titleHighlight: "Você pode chegar lá já vendendo.",
+      paragraphs: [
+        "Até 21/12, o primeiro mês é por nossa conta e o CardápioWeb vem junto.",
+        "Preencha o formulário e, em até 1 minuto, alguém do nosso time comercial chama você para marcar a sua consultoria gratuita.",
+      ],
     },
+  },
+
+  // Página /obrigado. Fonte única: também aparece no cartão do desembrulho da lp-12.
+  obrigado: {
+    title: "Cadastro",
+    titleAccent: "Concluído!",
+    text: "Nos próximos minutos, o nosso time de especialistas entrará em contato com você para entender melhor o seu negócio e saber se realmente podemos te ajudar a acelerar suas vendas. Por enquanto conheça nossa assessoria, através do vídeo abaixo:",
   },
 
   footer: {
