@@ -3,7 +3,6 @@ import Lp12Objecoes from "@/components/sections/lp12-objecoes";
 import Lp12Pizzaria from "@/components/sections/lp12-pizzaria";
 import Lp12Depoimentos from "@/components/sections/lp12-depoimentos";
 import Lp12Fechamento from "@/components/sections/lp12-fechamento";
-import Lp12Bonus from "@/components/sections/lp12-bonus";
 import Lp12Footer from "@/components/sections/lp12-footer";
 import Tracker from "@/components/analytics/tracker";
 import Clarity from "@/components/analytics/clarity";
@@ -31,7 +30,8 @@ const manrope = localFont({
 });
 
 // Composição do layout "natal" (lp-12). Fundos alternam vermelho → creme:
-// hero, bônus 2, pizzaria e fechamento vermelhos; bônus 1, objeções e depoimentos creme. O chapéu é o rótulo do cronômetro fixo
+// hero, pizzaria e fechamento vermelhos; objeções e depoimentos creme. Faixas
+// NatalAlpha em divisórias alternadas: após o hero, pizzaria→depoimentos e antes do rodapé. O chapéu é o rótulo do cronômetro fixo
 // no topo, para o form caber na primeira tela do celular.
 export default function Lp12Landing({
   variant,
@@ -50,14 +50,12 @@ export default function Lp12Landing({
         <Clarity />
         <Lp12Hero variant={variant} />
         <NatalPattern />
-        <Lp12Bonus />
-        <NatalPattern reverse />
         <Lp12Objecoes />
         <Lp12Pizzaria />
-        <NatalPattern />
+        <NatalPattern reverse />
         <Lp12Depoimentos />
         <Lp12Fechamento />
-        <NatalPattern reverse />
+        <NatalPattern />
       </main>
       <Lp12Footer />
     </div>

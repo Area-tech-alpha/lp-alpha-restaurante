@@ -421,7 +421,7 @@ export const content = {
 
   // lp-12 (layout "natal"). Copy literal. Imagens centralizadas aqui; cores e
   // fontes no bloco [data-theme="natal"] de app/globals.css.
-  // Marcadores só de visual (não aparecem no texto): *oferta/valor* em destaque e
+  // Marcadores só de visual (não aparecem no texto): *oferta* em destaque e
   // _trecho_ em itálico Playfair.
   natal: {
     meta: {
@@ -452,14 +452,12 @@ export const content = {
       ],
     },
     pizzaria: {
-      title: "A gente abriu uma pizzaria em dezembro e, em 15 dias, ela já tinha passado de *R$ 100 mil*.",
+      title: "A gente abriu uma pizzaria em dezembro e, em 15 dias, ela já tinha passado de R$ 100 mil.",
       paragraphs: [
-        "A Alpha's Pizzaria começou em dezembro de 2025, só no delivery, com combos no cardápio digital e ações para fazer as pessoas conhecerem a casa, e fechou o primeiro mês com *R$ 228 mil* de faturamento.",
+        "A Alpha's Pizzaria começou em dezembro de 2025, só no delivery, com combos no cardápio digital e ações para fazer as pessoas conhecerem a casa, e fechou o primeiro mês com R$ 228 mil de faturamento.",
         "É essa mesma estratégia que a gente adapta para a sua hamburgueria, o seu japonês ou a sua pizzaria.",
         "O cardápio digital que roda lá é o CardápioWeb, e 1 mês dele entra de bônus para você.",
       ],
-      // Legendas dos valores: trechos da própria copy acima.
-      statCaptions: ["em 15 dias", "primeiro mês"],
     },
     depoimentos: {
       title: "Desconfiar de agência é normal. Por isso, _quem fala aqui são os clientes._",
