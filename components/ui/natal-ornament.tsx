@@ -22,11 +22,12 @@ export function NatalFita({ className }: { className: string }) {
   );
 }
 
-// Bola de veludo pendurada: balança a partir do topo.
+// Bola de veludo pendurada por um fio: o conjunto balança a partir do topo.
 export function NatalBola({ className }: { className: string }) {
   return (
     <div aria-hidden="true" className={`natal-bola ${className}`}>
-      <Image src="/lp-12/bola-veludo-vermelha.webp" alt="" width={852} height={1125} sizes="200px" />
+      <span className="natal-bola-fio" />
+      <Image src="/lp-12/bola-veludo-vermelha.webp" alt="" width={852} height={1125} sizes="(min-width: 1280px) 200px, 100px" />
     </div>
   );
 }
