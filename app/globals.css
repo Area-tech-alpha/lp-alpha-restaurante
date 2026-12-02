@@ -347,6 +347,16 @@ body {
 
 [data-theme="natal"] .natal-gray { --lp-off: #F6F6F6; background-color: #F6F6F6; }
 
+/* Marca-texto do H1 da lp-12: vinho sobre amarelo (~8:1). */
+.natal-mark {
+  background: #FFB703;
+  color: #5A0A0A;
+  padding: 0 .18em;
+  border-radius: .2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 /* Cronômetro branco com texto vermelho (~8:1). */
 [data-theme="natal"] [role="timer"] {
   background: #ffffff;

@@ -421,6 +421,7 @@ export const content = {
 
   // lp-12 (layout "natal"). Copy literal. Imagens centralizadas aqui; cores e
   // fontes no bloco [data-theme="natal"] de app/globals.css.
+  // hero.title: *asteriscos* só marcam o marca-texto amarelo, não mudam o texto.
   natal: {
     meta: {
       title: "Oferta de Natal da Alpha",
@@ -433,7 +434,7 @@ export const content = {
     hero: {
       chapeu: "OFERTA DE NATAL DA ALPHA · ATÉ 21/12",
       title:
-        "Vamos trabalhar 1 mês de graça para você vender ainda mais em dezembro e começar 2027 vendendo mais do que no janeiro passado.",
+        "*Vamos trabalhar 1 mês de graça* para você vender ainda mais em dezembro e começar 2027 vendendo mais do que no janeiro passado.",
       subtitle:
         "A gente monta um plano de ação de Natal para o seu restaurante: promove os produtos certos para trazer cliente novo em dezembro e transformar esse cliente em cliente fiel o ano todo.",
       bonusTitle: "Você ainda leva:",
