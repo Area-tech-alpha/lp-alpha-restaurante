@@ -58,9 +58,10 @@
 [data-theme="natal"] .natal-dark .natal-light {
   --natal-wine: #450005;
   --natal-red: #8B000A;
-  --natal-red-hi: #AB000E;
+  --natal-glow: #7A0008;
+  --natal-deep: #2A0003;
   --natal-cream: #FDEBD2;
-  --natal-cream-bg: #FCEED9;
+  --natal-cream-bg: #F3E3CC;
 
   --lp-white: #ffffff;
   --lp-off: var(--natal-cream-bg);
@@ -99,8 +100,8 @@
   --lp-border-strong: rgba(253, 235, 210, .4);
   --lp-border-gold: var(--natal-cream);
   --natal-btn-shadow: rgba(0, 0, 0, .3);
-  background-color: var(--natal-wine);
-  background-image: radial-gradient(120% 120% at 0% 100%, var(--natal-red-hi) 0%, var(--natal-red) 35%, var(--natal-wine) 85%);
+  background-color: var(--natal-deep);
+  background-image: radial-gradient(90% 90% at 0% 100%, var(--natal-glow) 0%, #3A0004 45%, var(--natal-deep) 85%);
   color: var(--lp-text);
 }
 
@@ -337,3 +338,16 @@ body {
 .natal-pattern i { font-style: italic; font-weight: 400; }
 .natal-pattern b { font-weight: 700; }
 
+
+/* Fita "NatalAlpha" em loop: duas metades iguais, anda -50% e reinicia sem emenda. */
+.natal-marquee {
+  display: flex;
+  width: max-content;
+  animation: natal-marquee 30s linear infinite;
+}
+@keyframes natal-marquee {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .natal-marquee { animation: none; }
+}
