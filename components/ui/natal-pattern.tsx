@@ -1,4 +1,4 @@
-// Fita decorativa com "NatalAlpha" correndo em loop (só CSS), como o lado direito da identidade.
+// Fita "NatalAlpha" correndo em loop (só CSS): duas metades iguais, anda -50% e reinicia sem emenda.
 const items = Array.from({ length: 8 });
 
 function Half() {
@@ -18,7 +18,7 @@ export default function NatalPattern() {
   return (
     <div
       aria-hidden="true"
-      className="natal-pattern overflow-hidden bg-[var(--natal-cream-bg)] py-2 text-[28px] text-[#8B000A] select-none md:text-[36px]"
+      className="natal-pattern overflow-hidden bg-lp-gold-1 py-2 text-[28px] text-[#0A0A0A] select-none md:text-[36px]"
     >
       <div className="natal-marquee">
         <Half />

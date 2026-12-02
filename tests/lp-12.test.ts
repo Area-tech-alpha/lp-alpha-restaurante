@@ -17,7 +17,7 @@ test("lp-12: cronômetro fixo em 21/12/2026 23:59:59 de Brasília", () => {
   assert.equal(Date.parse(countdown.endsAt), Date.UTC(2026, 11, 22, 2, 59, 59));
 });
 
-test("lp-12: sem vídeos reaproveitados, CTA único", () => {
-  assert.equal(content.natal.depoimentos.items.length, 0);
+test("lp-12: depoimentos com os vídeos das outras LPs, CTA único", () => {
+  assert.ok(content.testimonials.videos.length > 0);
   assert.equal(content.natal.cta, "QUERO MEU PRIMEIRO MÊS GRÁTIS");
 });

@@ -20,6 +20,8 @@ export function VideoCard({
   role,
   wide = false,
   tall = false,
+  active,
+  onPlay,
 }: {
   videoId: string;
   badgeIcon?: BadgeIcon;
@@ -30,8 +32,12 @@ export function VideoCard({
   wide?: boolean;
   // 9:16 (formato Shorts), usado no carrossel da lp-09.
   tall?: boolean;
+  // Opcional: o pai controla qual card toca (false fecha o player deste card).
+  active?: boolean;
+  onPlay?: () => void;
 }) {
-  const [playing, setPlaying] = useState(false);
+  const [clicked, setPlaying] = useState(false);
+  const playing = clicked && active !== false;
   const [nearViewport, setNearViewport] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -39,6 +45,8 @@ export function VideoCard({
   const BadgeIconComponent = badgeIcon ? BADGE_ICONS[badgeIcon] : null;
 
   useYoutubeTracking(iframeRef, videoId, playing);
+
+
 
   useEffect(() => {
     const el = containerRef.current;
@@ -101,7 +109,10 @@ export function VideoCard({
           )}
 
           <button
-            onClick={() => setPlaying(true)}
+            onClick={() => {
+              setPlaying(true);
+              onPlay?.();
+            }}
             aria-label={`Reproduzir depoimento de ${name}`}
             className="absolute top-1/2 left-1/2 z-10 flex h-[60px] w-[60px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-lp-gold-1/90 transition-transform duration-300 group-hover:scale-[1.12]"
           >
