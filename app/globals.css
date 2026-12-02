@@ -347,14 +347,21 @@ body {
 
 [data-theme="natal"] .natal-gray { --lp-off: #F6F6F6; background-color: #F6F6F6; }
 
-/* Marca-texto do H1 da lp-12: vinho sobre amarelo (~8:1). */
-.natal-mark {
-  background: #FFB703;
-  color: #5A0A0A;
-  padding: 0 .18em;
-  border-radius: .2em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+/* lp-12, desktop: form proporcional ao título (campos 52px, botão 60px). */
+@media (min-width: 768px) {
+  [data-theme="natal"] #formulario label { font-size: 13px; }
+  [data-theme="natal"] #formulario input:not([type="radio"]),
+  [data-theme="natal"] #formulario select,
+  [data-theme="natal"] #formulario .phone-input-wrapper .PhoneInputInput {
+    height: 52px;
+    padding-block: 0;
+    font-size: 16px;
+  }
+  [data-theme="natal"] #formulario .phone-input-wrapper button { height: 52px; }
+  [data-theme="natal"] #formulario button[type="submit"] {
+    min-height: 60px;
+    font-size: 17px;
+  }
 }
 
 /* Cronômetro branco com texto vermelho (~8:1). */

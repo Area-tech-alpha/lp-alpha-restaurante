@@ -15,6 +15,7 @@ import localFont from "next/font/local";
 // (e não no layout raiz) para o preload acontecer só nesta página.
 const caslon = localFont({
   src: [
+    { path: "../public/fonts/LibreCaslonText-400.woff2", weight: "400", style: "normal" },
     { path: "../public/fonts/LibreCaslonText-700.woff2", weight: "700", style: "normal" },
     { path: "../public/fonts/LibreCaslonText-400-italic.woff2", weight: "400", style: "italic" },
   ],
