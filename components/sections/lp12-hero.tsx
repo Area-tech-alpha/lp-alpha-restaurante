@@ -10,6 +10,19 @@ const fields = {
   faturamento: { options: [...content.form.fields.faturamento.options].reverse() },
 };
 
+// *trecho* do título ganha o marca-texto amarelo (.natal-mark).
+function renderTitle(text: string) {
+  return text.split("*").map((part, i) =>
+    i % 2 === 1 ? (
+      <mark key={i} className="natal-mark">
+        {part}
+      </mark>
+    ) : (
+      part
+    )
+  );
+}
+
 // Celular: título → H2 → form → "Você ainda leva" (depois do form, para ele caber na primeira tela).
 // Desktop: título, H2 e bônus à esquerda; form à direita.
 export default function Lp12Hero({ variant }: { variant: string }) {
@@ -31,11 +44,11 @@ export default function Lp12Hero({ variant }: { variant: string }) {
           />
           <h1
             id="lp12-titulo"
-            className="font-lp-display text-[21px] leading-[1.15] font-semibold text-[var(--natal-title)] sm:text-[32px] md:text-[clamp(1.9rem,2.6vw,2.6rem)] md:leading-[1.1]"
+            className="font-lp-display text-[26px] leading-[1.2] font-semibold text-white sm:text-[32px] md:text-[clamp(2.4rem,3.4vw,3.4rem)] md:leading-[1.12]"
           >
-            {hero.title}
+            {renderTitle(hero.title)}
           </h1>
-          <h2 className="mt-2 max-w-[560px] text-[14px] leading-[1.4] sm:mt-3 sm:text-[15px] sm:leading-[1.45] font-normal text-white md:mt-5 md:text-[19px]">
+          <h2 className="mt-3 max-w-[560px] text-[18px] leading-[1.45] font-normal text-white md:mt-5 md:text-[21px]">
             {hero.subtitle}
           </h2>
         </div>
