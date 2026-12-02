@@ -11,7 +11,7 @@ const c = content.natal.fechamento;
 // direita (só onde sobra margem; nunca sobre o texto).
 export default function Lp12Fechamento() {
   return (
-    <section aria-labelledby="lp12-fechamento" className="natal-cinematic relative overflow-hidden px-5 py-20 sm:px-8 md:py-32">
+    <section aria-labelledby="lp12-fechamento" className="natal-cinematic relative overflow-hidden px-5 pt-[170px] pb-20 sm:px-8 md:pb-32 xl:pt-32">
       <AlphaMark className="natal-mark-bg natal-mark-section" />
       <NatalFita className="natal-close-fita" />
       <NatalBola className="natal-close-bola" />

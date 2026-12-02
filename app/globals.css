@@ -323,12 +323,16 @@ body {
   [data-theme="natal"] #formulario button[type="submit"] { min-height: 56px; margin-top: 10px; font-size: 14px; letter-spacing: .02em; white-space: nowrap; }
 }
 @media (min-width: 640px) {
-  [data-theme="natal"] #formulario label { font-size: 12px; }
+  [data-theme="natal"] #formulario label { font-size: 13px; }
   [data-theme="natal"] #formulario input:not([type="radio"]),
   [data-theme="natal"] #formulario select,
-  [data-theme="natal"] #formulario .phone-input-wrapper .PhoneInputInput { height: 48px; padding-block: 0; font-size: 16px; }
-  [data-theme="natal"] #formulario .phone-input-wrapper button { height: 48px; }
-  [data-theme="natal"] #formulario button[type="submit"] { min-height: 56px; margin-top: 12px; font-size: 15px; letter-spacing: .02em; white-space: nowrap; }
+  [data-theme="natal"] #formulario .phone-input-wrapper .PhoneInputInput { height: 52px; padding-block: 0; font-size: 16px; }
+  [data-theme="natal"] #formulario .phone-input-wrapper button { height: 52px; }
+  [data-theme="natal"] #formulario button[type="submit"] { min-height: 58px; margin-top: 14px; font-size: 16px; letter-spacing: .02em; white-space: nowrap; }
+}
+@media (min-width: 1024px) {
+  [data-theme="natal"] #formulario label { font-size: 14px; }
+  [data-theme="natal"] #formulario form { gap: 14px; }
 }
 
 /* Card creme do form. Rótulos bordô 600–700; campos #FFFAF0 com borda #DECCAA;
@@ -376,35 +380,25 @@ body {
   box-shadow: 0 12px 26px rgba(230, 154, 19, .35);
 }
 
-/* Oferta monumental do H1: "Vamos trabalhar 1 mês de graça" em Playfair 800, o
-   resto do mesmo H1 menor em Manrope 700. */
-[data-theme="natal"] .natal-offer {
-  display: block;
+/* H1 do hero num estilo só (Playfair 700, creme); a oferta "Vamos trabalhar 1 mês
+   de graça" muda só a cor (champagne), com "de graça" em itálico do mesmo tamanho.
+   H2 em Manrope 500, maior. */
+[data-theme="natal"] .natal-h1 {
   font-family: var(--font-playfair), Georgia, serif;
-  font-size: 44px;
-  font-weight: 800;
-  line-height: .98;
-  letter-spacing: -.02em;
-  text-wrap: balance;
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.01em;
   color: var(--natal-cream);
 }
-[data-theme="natal"] .natal-offer-italic {
-  font-style: italic;
-  font-weight: 400;
-  color: var(--natal-champagne-hi);
-}
-[data-theme="natal"] .natal-offer-rest {
-  display: block;
-  margin-top: 16px;
-  max-width: 520px;
+[data-theme="natal"] .natal-h1-offer { color: var(--natal-champagne-hi); }
+[data-theme="natal"] .natal-h1-offer em { font-style: italic; }
+[data-theme="natal"] .natal-h2 {
   font-family: var(--font-manrope), system-ui, sans-serif;
-  font-size: 18px;
-  font-weight: 700;
+  font-size: clamp(1.25rem, 1rem + .8vw, 1.625rem);
+  font-weight: 500;
   line-height: 1.4;
-}
-@media (min-width: 1024px) {
-  [data-theme="natal"] .natal-offer { font-size: clamp(88px, 7.4vw, 112px); line-height: .95; }
-  [data-theme="natal"] .natal-offer-rest { margin-top: 24px; font-size: 21px; }
+  color: var(--natal-cream);
 }
 
 /* Títulos e textos das seções 2–5 (H2 28–34 / 44–56; corpo 16 / 18). */
@@ -496,10 +490,12 @@ body {
    pela base e atrás do card. */
 .natal-hero-presente {
   position: absolute;
-  right: -20px;
-  bottom: -40px;
+  right: -30px;
+  bottom: -50px;
   z-index: 1;
-  width: 230px;
+  width: 200px;
+  rotate: -15deg;
+  transform-origin: 50% 100%;
   transition: opacity .8s ease, scale .8s cubic-bezier(.5, 0, .75, 1);
 }
 /* Entre 1024 e 1279px não há espaço sem passar por trás do H1/H2: some. A partir de
@@ -508,7 +504,11 @@ body {
   .natal-hero-presente { display: none; }
 }
 @media (min-width: 1280px) {
-  .natal-hero-presente { right: max(170px, calc(50% - 470px)); bottom: -140px; width: 480px; }
+  .natal-hero-presente { right: max(130px, calc(50% - 520px)); bottom: -150px; width: 440px; }
+}
+/* 1280–1439px: coluna de texto mais estreita; presente menor para não chegar nela. */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .natal-hero-presente { right: 120px; bottom: -120px; width: 340px; }
 }
 
 /* Fita de cetim: aparece no scroll, ondula ±2deg e tem brilho só dentro do PNG. */
@@ -544,23 +544,29 @@ body {
 .natal-close-fita { left: -70px; top: 8%; width: 230px; display: none; }
 @media (min-width: 1024px) { .natal-hero-fita { display: block; } }
 
-/* Bola de veludo pendurada, cortada na borda direita; balança a partir do topo. */
+/* Bola de veludo inteira (tampa e argola visíveis), pendurada por um fio champagne
+   que sai da borda de cima da seção; fio + bola balançam juntos a partir do topo.
+   Só a lateral direita da esfera é cortada (~20%). */
 .natal-bola {
   position: absolute;
-  right: -40px;
-  top: -70px;
+  top: 0;
+  right: -20px;
   z-index: 1;
-  width: 190px;
-  display: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100px;
   pointer-events: none;
   transform-origin: 50% 0;
   animation: natal-sway 7s ease-in-out infinite alternate;
 }
+.natal-bola-fio { width: 2px; height: 22px; background: var(--natal-champagne); }
 .natal-bola img { display: block; width: 100%; height: auto; }
 @keyframes natal-sway { from { rotate: -3deg; } to { rotate: 3deg; } }
 @media (min-width: 1280px) {
-  .natal-close-fita,
-  .natal-bola { display: block; }
+  .natal-close-fita { display: block; }
+  .natal-bola { right: -40px; width: 200px; }
+  .natal-bola-fio { height: 100px; }
 }
 
 /* ── Card do form com o cartão de obrigado por trás ── */
@@ -575,7 +581,7 @@ body {
   transform-origin: left center;
   transition: transform 1s cubic-bezier(.4, 0, .2, 1), opacity .35s ease .75s;
 }
-@media (min-width: 1024px) { .natal-cover { padding: 30px 28px 28px; } }
+@media (min-width: 1024px) { .natal-cover { padding: 34px; } }
 .natal-inside {
   position: absolute;
   inset: 0;

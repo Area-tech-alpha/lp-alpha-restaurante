@@ -21,7 +21,7 @@ export default function Lp12Hero({ variant }: { variant: string }) {
   return (
     <section
       aria-labelledby="lp12-titulo"
-      className="natal-hero natal-cinematic relative overflow-hidden px-5 pt-4 pb-[210px] sm:px-8 lg:px-[110px] lg:pt-6 lg:pb-20"
+      className="natal-hero natal-cinematic relative overflow-hidden px-5 pt-4 pb-[230px] sm:px-8 lg:px-[110px] lg:pt-6 lg:pb-20"
     >
       <AlphaMark className="natal-mark-bg natal-mark-hero" />
       <NatalFita className="natal-hero-fita" />
@@ -34,7 +34,7 @@ export default function Lp12Hero({ variant }: { variant: string }) {
         className="natal-hero-presente"
       />
 
-      <div className="relative z-[2] mx-auto max-w-[1220px]">
+      <div className="relative z-[2] mx-auto max-w-[1240px]">
         <div className="border-b border-[rgba(255,241,216,0.18)] pb-4 lg:pb-7">
           <Image
             src="/lp-12/logo-natalalpha-creme.webp"
@@ -47,16 +47,16 @@ export default function Lp12Hero({ variant }: { variant: string }) {
           />
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-y-7 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:grid-rows-[auto_1fr] lg:gap-x-16">
+        <div className="mt-6 grid grid-cols-1 gap-y-7 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_460px] lg:grid-rows-[auto_1fr] lg:gap-x-14">
           <div className="lg:col-start-1 lg:row-start-1">
-            <h1 id="lp12-titulo" className="text-[var(--natal-cream)]">
-              <span className="natal-offer">{renderItalics(title.marked, "natal-offer-italic")}</span>{" "}
-              <span className="natal-offer-rest">{title.after.trim()}</span>
+            <h1 id="lp12-titulo" className="natal-h1 text-balance">
+              <span className="natal-h1-offer">{renderItalics(title.marked, "")}</span>
+              {title.after}
             </h1>
           </div>
 
-          <div className="order-3 max-w-[520px] lg:order-none lg:col-start-1 lg:row-start-2">
-            <h2 className="text-[16px] leading-[1.6] font-normal text-[var(--natal-cream-soft)] lg:text-[18px]">
+          <div className="order-3 max-w-[600px] lg:order-none lg:col-start-1 lg:row-start-2">
+            <h2 className="natal-h2">
               {hero.subtitle}
             </h2>
             <h3 className="natal-bonus-label mt-6">{hero.bonusTitle}</h3>
