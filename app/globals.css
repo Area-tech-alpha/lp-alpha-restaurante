@@ -500,6 +500,7 @@ body {
 @media (min-width: 1024px) { .natal-ribbon { height: 56px; font-size: 24px; } }
 .natal-marquee { display: flex; width: max-content; animation: natal-marquee 60s linear infinite; }
 @keyframes natal-marquee { to { transform: translateX(-50%); } }
+.natal-marquee-reverse { animation-direction: reverse; }
 
 [data-theme="natal"] .natal-ivory-deep { background-image: linear-gradient(180deg, var(--natal-cream) 0%, #F6E6C8 100%); }
 

@@ -18,10 +18,11 @@ function Half() {
   );
 }
 
-export default function NatalPattern() {
+// reverse: anda para a direita (mesma velocidade), para alternar entre divisórias.
+export default function NatalPattern({ reverse = false }: { reverse?: boolean }) {
   return (
     <div aria-hidden="true" className="natal-ribbon natal-satin-h select-none">
-      <div className="natal-marquee">
+      <div className={`natal-marquee${reverse ? " natal-marquee-reverse" : ""}`}>
         <Half />
         <Half />
       </div>

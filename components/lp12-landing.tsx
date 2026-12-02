@@ -51,10 +51,13 @@ export default function Lp12Landing({
         <Lp12Hero variant={variant} />
         <NatalPattern />
         <Lp12Bonus />
+        <NatalPattern reverse />
         <Lp12Objecoes />
         <Lp12Pizzaria />
+        <NatalPattern />
         <Lp12Depoimentos />
         <Lp12Fechamento />
+        <NatalPattern reverse />
       </main>
       <Lp12Footer />
     </div>
