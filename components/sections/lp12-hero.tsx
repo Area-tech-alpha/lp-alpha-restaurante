@@ -15,7 +15,8 @@ const fields = {
 
 // Primeira dobra (REF-primeira-dobra-1440). Desktop: oferta monumental à esquerda,
 // presente no centro cortado pela base (atrás do card), fita entrando pela borda
-// esquerda e form à direita. Celular: logo → H1 → form → H2 → presente menor.
+// esquerda e form à direita. Celular: logo → H1 → form → H2 e bônus → presente menor (bônus depois do form,
+// então não empurram o form para fora da 1ª dobra).
 export default function Lp12Hero({ variant }: { variant: string }) {
   return (
     <section
@@ -54,9 +55,27 @@ export default function Lp12Hero({ variant }: { variant: string }) {
             </h1>
           </div>
 
-          <h2 className="order-3 max-w-[520px] text-[16px] leading-[1.6] font-normal text-[var(--natal-cream-soft)] lg:order-none lg:col-start-1 lg:row-start-2 lg:text-[18px]">
-            {hero.subtitle}
-          </h2>
+          <div className="order-3 max-w-[520px] lg:order-none lg:col-start-1 lg:row-start-2">
+            <h2 className="text-[16px] leading-[1.6] font-normal text-[var(--natal-cream-soft)] lg:text-[18px]">
+              {hero.subtitle}
+            </h2>
+            <h3 className="natal-bonus-label mt-6">{hero.bonusTitle}</h3>
+            <ul className="mt-3 flex flex-col gap-2.5">
+              {hero.bonus.map((b) => (
+                <li key={b} className="flex items-start gap-2.5 text-[15px] leading-[1.5] font-medium text-[var(--natal-cream)] lg:text-[16px]">
+                  <Image
+                    src="/lp-12/laco-champagne.webp"
+                    alt=""
+                    width={1146}
+                    height={1135}
+                    sizes="24px"
+                    className="mt-px h-[22px] w-[22px] shrink-0"
+                  />
+                  {b}
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div className="order-2 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
             <NatalGift variant={variant} fields={fields} submitLabel={cta} />

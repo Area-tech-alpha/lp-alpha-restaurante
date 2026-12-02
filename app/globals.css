@@ -434,49 +434,17 @@ body {
 [data-theme="natal"] .natal-cinematic .natal-title-italic,
 [data-theme="natal"] .natal-burgundy .natal-title-italic { color: var(--natal-champagne-hi); }
 
-/* Bônus: "Você ainda leva:" (H3 da escala), valor monumental e destaque do CardápioWeb. */
-[data-theme="natal"] .natal-eyebrow-title {
-  font-family: var(--font-playfair), Georgia, serif;
-  font-size: 24px;
-  font-style: italic;
-  font-weight: 400;
-  color: var(--natal-champagne-hi);
-}
-[data-theme="natal"] .natal-bonus-value {
-  margin-top: 6px;
-  font-family: var(--font-playfair), Georgia, serif;
-  font-size: 64px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -.02em;
-  font-variant-numeric: lining-nums;
-  color: var(--natal-cream);
-}
-[data-theme="natal"] .natal-bonus-word {
-  font-family: var(--font-playfair), Georgia, serif;
-  font-style: italic;
+/* Rótulo "Você ainda leva:" do hero, champagne em caixa alta. */
+[data-theme="natal"] .natal-bonus-label {
+  font-size: 12px;
   font-weight: 700;
-  color: var(--natal-red);
-}
-[data-theme="natal"] .natal-stat-value {
-  font-family: var(--font-playfair), Georgia, serif;
-  font-size: 56px;
-  font-weight: 800;
-  line-height: 1;
-  font-variant-numeric: lining-nums;
+  letter-spacing: .18em;
+  text-transform: uppercase;
   color: var(--natal-champagne-hi);
 }
-@media (min-width: 768px) {
-  [data-theme="natal"] .natal-eyebrow-title { font-size: 30px; }
-  [data-theme="natal"] .natal-bonus-value { font-size: clamp(96px, 9vw, 128px); }
-  [data-theme="natal"] .natal-stat-value { font-size: clamp(80px, 7vw, 104px); }
-}
-/* Cores dos bônus conforme o fundo (alternância vermelho → creme). */
-[data-theme="natal"] .natal-ivory .natal-eyebrow-title,
-[data-theme="natal"] .natal-ivory .natal-bonus-value { color: var(--natal-red); }
-[data-theme="natal"] .natal-cinematic .natal-bonus-word { color: var(--natal-champagne-hi); }
 
-/* Faixa de cetim "NatalAlpha ✦": reta, de borda a borda, loop sem salto (60s). */
+/* Faixa de cetim "NatalAlpha ✦": reta, de borda a borda, loop sem salto (60s);
+   .natal-marquee-reverse anda no sentido oposto, na mesma velocidade. */
 .natal-ribbon {
   position: relative;
   z-index: 3;
@@ -541,16 +509,6 @@ body {
 }
 @media (min-width: 1280px) {
   .natal-hero-presente { right: max(170px, calc(50% - 470px)); bottom: -140px; width: 480px; }
-}
-
-/* Bônus: no celular o objeto fica acima do texto (em fluxo); no desktop, ao lado. */
-.natal-bonus-presente,
-.natal-bonus-laco { position: relative; z-index: 1; margin: 0 auto 20px; width: 190px; }
-@media (min-width: 1024px) {
-  .natal-bonus-presente,
-  .natal-bonus-laco { position: absolute; top: 50%; margin: -180px 0 0; }
-  .natal-bonus-presente { right: max(40px, calc(50% - 610px)); width: 380px; }
-  .natal-bonus-laco { left: max(40px, calc(50% - 610px)); width: 340px; margin-top: -170px; }
 }
 
 /* Fita de cetim: aparece no scroll, ondula ±2deg e tem brilho só dentro do PNG. */
