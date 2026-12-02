@@ -429,7 +429,7 @@ export const content = {
       ogImage: { url: "/lp-12/og-natal-alpha.jpg", alt: "Natal Alpha" },
     },
     cta: "QUERO MEU PRIMEIRO MÊS GRÁTIS",
-    logo: { src: "/lp-12/logo-natal-alpha-amarelo.png", alt: "Natal Alpha", width: 778, height: 160 },
+    logo: { src: "/lp-12/logo-natal-alpha-creme.png", alt: "Natal Alpha", width: 778, height: 160 },
     hero: {
       chapeu: "OFERTA DE NATAL DA ALPHA · ATÉ 21/12",
       title:

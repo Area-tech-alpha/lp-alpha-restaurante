@@ -55,8 +55,9 @@
    escuro do Natal como detalhe de fundo (.natal-red). Placeholder #9a9a9a dá
    ~6:1 sobre o campo #1a1a1a. */
 [data-theme="natal"] {
-  --natal-red-1: #3A0004;
-  --natal-red-2: #1A0002;
+  --natal-red-1: #7A0A0A;
+  --natal-red-2: #2A0303;
+  --natal-title: #FFB703;
   --lp-white: #0f0f0f;
   --lp-off: #0A0A0A;
   --lp-panel: #1a1a1a;
@@ -76,9 +77,26 @@
   color: var(--lp-text);
 }
 
+/* Vermelho "mesclado" da arte: radial + granulado em SVG (feTurbulence, ~0,5 KB). */
 [data-theme="natal"] .natal-red {
   background-color: var(--natal-red-2);
-  background-image: radial-gradient(110% 110% at 0% 100%, var(--natal-red-1) 0%, var(--natal-red-2) 75%);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E"),
+    radial-gradient(120% 120% at 0% 100%, var(--natal-red-1) 0%, #4A0505 40%, var(--natal-red-2) 80%);
+}
+
+/* Seções bege: títulos vinho, texto escuro; botão segue amarelo com texto preto. */
+[data-theme="natal"] .natal-light {
+  --lp-off: #F3E6D3;
+  --lp-white: #ffffff;
+  --lp-ink: #2a1a14;
+  --lp-text: #2a1a14;
+  --lp-text-muted: #3d2b24;
+  --lp-text-dim: #6b5a50;
+  --lp-border: rgba(90, 10, 10, .18);
+  --natal-title: #5A0A0A;
+  background-color: var(--lp-off);
+  color: var(--lp-text);
 }
 
 @theme inline {
@@ -289,7 +307,6 @@ body {
   line-height: 1;
 }
 .natal-pattern i { font-style: italic; font-weight: 400; }
-.natal-pattern-v { writing-mode: vertical-rl; }
 .natal-pattern b { font-weight: 700; }
 
 

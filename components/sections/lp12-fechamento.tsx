@@ -9,7 +9,7 @@ export default function Lp12Fechamento() {
       <div className="mx-auto max-w-[820px] text-center">
         <h2
           id="lp12-fechamento"
-          className="font-lp-display text-[clamp(1.7rem,4vw,2.8rem)] leading-[1.15] font-semibold text-lp-gold-1"
+          className="font-lp-display text-[clamp(1.7rem,4vw,2.8rem)] leading-[1.15] font-semibold text-[var(--natal-title)]"
         >
           {c.title}
         </h2>
