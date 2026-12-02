@@ -261,8 +261,8 @@ body {
   color: transparent;
 }
 
-/* lp-12, só celular: form e cronômetro compactos para o botão do form caber na
-   primeira tela real (~390x700). Inputs com 44px e fonte 16px (sem zoom no iOS).
+/* lp-12, só celular: cronômetro compacto e form só com placeholder, para o topo do
+   form aparecer na primeira tela (~390x700). Campos com 52px e fonte 16px (sem zoom no iOS).
    Escopado no tema "natal" para não mexer no form compartilhado das outras LPs. */
 @media (max-width: 639px) {
   [data-theme="natal"] [role="timer"] { padding-block: 4px; }
@@ -287,13 +287,13 @@ body {
   }
   [data-theme="natal"] #formulario input,
   [data-theme="natal"] #formulario select {
-    height: 44px;
+    height: 52px;
     padding-block: 0;
     font-size: 16px;
   }
   [data-theme="natal"] #formulario { padding: 10px; }
   [data-theme="natal"] #formulario .phone-input-wrapper { align-items: stretch; }
-  [data-theme="natal"] #formulario .phone-input-wrapper button { height: 44px; padding-block: 0; }
+  [data-theme="natal"] #formulario .phone-input-wrapper button { height: 52px; padding-block: 0; }
   [data-theme="natal"] #formulario button[type="submit"] { margin-top: 2px; padding-block: 11px; }
 }
 

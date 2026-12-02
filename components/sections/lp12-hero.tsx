@@ -39,8 +39,8 @@ export default function Lp12Hero({ variant }: { variant: string }) {
             width={logo.width}
             height={logo.height}
             priority
-            sizes="(min-width: 768px) 200px, 150px"
-            className="mx-auto mb-2 block h-auto w-[150px] md:mx-0 md:mb-5 md:w-[200px]"
+            sizes="(min-width: 768px) 200px, 160px"
+            className="mx-auto mb-2 block h-auto w-[160px] md:mx-0 md:mb-5 md:w-[200px]"
           />
           <h1
             id="lp12-titulo"
@@ -69,9 +69,9 @@ export default function Lp12Hero({ variant }: { variant: string }) {
             {hero.bonus.map((b) => (
               <li
                 key={b}
-                className="flex gap-2 rounded-xl border border-black/10 bg-white px-3 py-2.5 text-[14px] leading-[1.4] text-[#8B1A12] md:gap-3 md:rounded-2xl md:p-4 md:text-[15px] md:leading-[1.45]"
+                className="flex gap-2 text-left text-[15px] leading-[1.45] text-white md:gap-3 md:rounded-2xl md:border md:border-black/10 md:bg-white md:p-4 md:text-[#8B1A12]"
               >
-                <Check aria-hidden="true" className="mt-px h-4 w-4 shrink-0 text-[#8B1A12] md:mt-0.5 md:h-5 md:w-5" />
+                <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#FFB703] md:h-5 md:w-5 md:text-[#8B1A12]" />
                 {b}
               </li>
             ))}
