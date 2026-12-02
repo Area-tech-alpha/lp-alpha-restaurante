@@ -63,7 +63,7 @@
   --lp-panel: #1a1a1a;
   --lp-ink: #ffffff;
   --lp-text: #f2f2f2;
-  --lp-text-muted: #d4d4d4;
+  --lp-text-muted: #ffffff;
   --lp-text-dim: #9a9a9a;
   --lp-gold-1: #FFB703;
   --lp-gold-2: #F5A623;
@@ -71,8 +71,8 @@
   --lp-border: rgba(255, 255, 255, .14);
   --lp-border-strong: rgba(255, 255, 255, .24);
   --lp-border-gold: rgba(255, 183, 3, .55);
-  --lp-dark: #050505;
-  --lp-hero-bg: #000000;
+  --lp-dark: var(--natal-red-2);
+  --lp-hero-bg: var(--natal-red-2);
   --font-clash-display: var(--font-caslon);
   color: var(--lp-text);
 }
@@ -85,16 +85,17 @@
     radial-gradient(120% 120% at 0% 100%, var(--natal-red-1) 0%, #4A0505 40%, var(--natal-red-2) 80%);
 }
 
-/* Seções bege: títulos vinho, texto escuro; botão segue amarelo com texto preto. */
+/* Seções claras (branco / .natal-gray #F6F6F6): títulos vermelhos (~8:1 no
+   branco), texto cinza escuro; botão segue amarelo com texto preto. */
 [data-theme="natal"] .natal-light {
-  --lp-off: #F3E6D3;
+  --lp-off: #ffffff;
   --lp-white: #ffffff;
-  --lp-ink: #2a1a14;
-  --lp-text: #2a1a14;
-  --lp-text-muted: #3d2b24;
-  --lp-text-dim: #6b5a50;
-  --lp-border: rgba(90, 10, 10, .18);
-  --natal-title: #5A0A0A;
+  --lp-ink: #1a1a1a;
+  --lp-text: #1a1a1a;
+  --lp-text-muted: #3d3d3d;
+  --lp-text-dim: #636363;
+  --lp-border: rgba(0, 0, 0, .1);
+  --natal-title: #8B1A12;
   background-color: var(--lp-off);
   color: var(--lp-text);
 }
@@ -304,10 +305,10 @@ body {
    campo #F5F5F5; foco no vermelho do Natal (o amarelo some no branco). */
 [data-theme="natal"] .natal-form {
   --lp-white: #ffffff;
-  --lp-panel: #F5F5F5;
+  --lp-panel: #F6F6F6;
   --lp-ink: #141005;
-  --lp-text: #1a1a1a;
-  --lp-text-muted: #3d3d3d;
+  --lp-text: #2b2b2b;
+  --lp-text-muted: #5A0A0A;
   --lp-text-dim: #636363;
   --lp-border: rgba(0, 0, 0, .14);
   --lp-border-strong: rgba(0, 0, 0, .28);
@@ -342,4 +343,13 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .natal-marquee { animation: none; }
+}
+
+[data-theme="natal"] .natal-gray { --lp-off: #F6F6F6; background-color: #F6F6F6; }
+
+/* Cronômetro branco com texto vermelho (~8:1). */
+[data-theme="natal"] [role="timer"] {
+  background: #ffffff;
+  color: #8B1A12;
+  border-bottom: 1px solid rgba(139, 26, 18, .15);
 }

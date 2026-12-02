@@ -35,7 +35,7 @@ export default function Lp12Hero({ variant }: { variant: string }) {
           >
             {hero.title}
           </h1>
-          <h2 className="mt-2 max-w-[560px] text-[14px] leading-[1.4] sm:mt-3 sm:text-[15px] sm:leading-[1.45] font-normal text-lp-text-muted md:mt-5 md:text-[19px]">
+          <h2 className="mt-2 max-w-[560px] text-[14px] leading-[1.4] sm:mt-3 sm:text-[15px] sm:leading-[1.45] font-normal text-white md:mt-5 md:text-[19px]">
             {hero.subtitle}
           </h2>
         </div>
@@ -56,9 +56,9 @@ export default function Lp12Hero({ variant }: { variant: string }) {
             {hero.bonus.map((b) => (
               <li
                 key={b}
-                className="flex gap-2 rounded-xl border border-lp-border bg-lp-white px-3 py-2.5 text-[14px] leading-[1.4] text-lp-ink md:gap-3 md:rounded-2xl md:p-4 md:text-[15px] md:leading-[1.45]"
+                className="flex gap-2 rounded-xl border border-black/10 bg-white px-3 py-2.5 text-[14px] leading-[1.4] text-[#8B1A12] md:gap-3 md:rounded-2xl md:p-4 md:text-[15px] md:leading-[1.45]"
               >
-                <Check aria-hidden="true" className="mt-px h-4 w-4 shrink-0 text-lp-gold-2 md:mt-0.5 md:h-5 md:w-5" />
+                <Check aria-hidden="true" className="mt-px h-4 w-4 shrink-0 text-[#8B1A12] md:mt-0.5 md:h-5 md:w-5" />
                 {b}
               </li>
             ))}
