@@ -18,19 +18,6 @@ export default function Lp12Hero({ variant }: { variant: string }) {
       aria-labelledby="lp12-titulo"
       className="natal-red relative overflow-hidden px-4 pt-3 pb-14 sm:px-6 md:pt-14 md:pb-20"
     >
-      <div
-        aria-hidden="true"
-        className="natal-pattern natal-pattern-v pointer-events-none absolute inset-y-0 right-0 hidden overflow-hidden text-[120px] text-lp-gold-1 opacity-[.07] select-none md:flex"
-      >
-        {Array.from({ length: 3 }, (_, i) => (
-          <span key={i}>
-            <i>Natal</i>
-            <b>Alpha </b>
-            <i>Natal</i>
-            <b>Alpha</b>
-          </span>
-        ))}
-      </div>
       <div className="relative mx-auto grid max-w-[1180px] grid-cols-1 gap-3 sm:gap-5 md:grid-cols-[1.1fr_1fr] md:gap-x-14 md:gap-y-8">
         <div className="md:col-start-1 md:row-start-1 md:self-end">
           <Image
@@ -39,12 +26,12 @@ export default function Lp12Hero({ variant }: { variant: string }) {
             width={logo.width}
             height={logo.height}
             priority
-            sizes="(min-width: 768px) 320px, 180px"
-            className="mb-2 h-auto w-[180px] md:mb-6 md:w-[320px]"
+            sizes="(min-width: 768px) 200px, 150px"
+            className="mb-2 h-auto w-[150px] md:mb-5 md:w-[200px]"
           />
           <h1
             id="lp12-titulo"
-            className="font-lp-display text-[21px] leading-[1.15] font-semibold text-lp-gold-1 sm:text-[32px] md:text-[clamp(2.2rem,3.2vw,3.3rem)] md:leading-[1.1]"
+            className="font-lp-display text-[21px] leading-[1.15] font-semibold text-[var(--natal-title)] sm:text-[32px] md:text-[clamp(1.9rem,2.6vw,2.6rem)] md:leading-[1.1]"
           >
             {hero.title}
           </h1>
