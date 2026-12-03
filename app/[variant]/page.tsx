@@ -37,7 +37,9 @@ export async function generateMetadata({
   const layout = (variants[variant] as Variant).layout;
   if (layout === "black-friday" || layout === "natal") {
     const { title, description, ogImage } =
-      layout === "natal" ? content.natal.meta : content.blackFriday.meta;
+      layout === "natal" || (variants[variant] as Variant).edition === "natal"
+        ? content.natal.meta
+        : content.blackFriday.meta;
     return {
       title,
       description,
@@ -70,7 +72,14 @@ export default async function VariantPage({
   const config: Variant = variants[variant];
 
   if (config.layout === "black-friday" && config.countdown) {
-    return <BlackFridayLanding variant={variant} theme={config.theme} countdown={config.countdown} />;
+    return (
+      <BlackFridayLanding
+        variant={variant}
+        theme={config.theme}
+        countdown={config.countdown}
+        edition={config.edition}
+      />
+    );
   }
 
   if (config.layout === "natal" && config.countdown) {

@@ -493,3 +493,35 @@ export const content = {
     },
   },
 } as const;
+
+// lp-13 (layout "black-friday", edição Natal): mesma composição/visual da lp-11 com a
+// copy literal da lp-12. *trecho* = destaque amarelo (como o "40% de desconto" da lp-11).
+const natal = content.natal;
+export const natalBf = {
+  meta: natal.meta,
+  cta: natal.cta,
+  hero: {
+    chapeu: natal.hero.chapeu,
+    title:
+      "Vamos trabalhar *1 mês de graça* para você vender ainda mais em dezembro e começar 2027 vendendo mais do que no janeiro passado.",
+    subtitle: natal.hero.subtitle,
+    submitLabel: natal.cta,
+    bonusTitle: natal.hero.bonusTitle,
+    bonus: natal.hero.bonus,
+  },
+  objecoes: {
+    title: "Dezembro é o único mês em que começar o marketing *não pesa no seu caixa*.",
+    paragraphs: natal.objecoes.paragraphs,
+  },
+  pizzaria: {
+    title: "A gente abriu uma pizzaria em dezembro e, em 15 dias, ela já tinha passado de *R$ 100 mil*.",
+    paragraphs: natal.pizzaria.paragraphs,
+  },
+  depoimentos: {
+    title: "Desconfiar de agência é normal. Por isso, *quem fala aqui são os clientes.*",
+  },
+  fechamento: {
+    title: "Em janeiro, todo mundo promete que agora vai. Você pode chegar lá *já vendendo*.",
+    paragraphs: natal.fechamento.paragraphs,
+  },
+} as const;

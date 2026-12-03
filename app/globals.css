@@ -694,3 +694,71 @@ body {
   .natal-hero *,
   .natal-gift * { transition: none !important; }
 }
+
+/* ───────── lp-13 (layout "black-friday", edição Natal) ───────── */
+
+/* Seções brancas: os mesmos tokens --lp-* da lp-11, em claro. Destaque amarelo do
+   título vira marca-texto (texto amarelo em fundo branco não passa no AA). */
+.bf-natal .bfn-light {
+  --lp-off: #ffffff;
+  --lp-panel: #f5f4f1;
+  --lp-ink: #0a0a0a;
+  --lp-text: #141005;
+  --lp-text-muted: #4a463e;
+  --lp-text-dim: #6b675e;
+  --lp-border: rgba(20, 16, 5, .1);
+}
+.bf-natal .bfn-light .lp-gold-text {
+  color: var(--lp-ink);
+  background: linear-gradient(transparent 58%, rgba(255, 183, 3, .75) 58%);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.bf-natal .natal-videos h3,
+.bf-natal .natal-videos h3 + span { display: none; }
+
+/* Enfeites: nenhum abaixo de 1024px. */
+.bfn-mark,
+.bfn-presente,
+.bfn-fita,
+.bfn-bola { display: none; }
+
+@media (min-width: 1024px) {
+  /* Símbolo da Alpha gigante à direita, cortado pela borda, atrás de tudo. */
+  .bfn-mark {
+    display: block;
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    right: -14%;
+    height: 118%;
+    width: auto;
+    transform: translateY(-50%);
+    color: #ffb703;
+    opacity: .06;
+    pointer-events: none;
+  }
+
+  .bfn-laco { margin-top: -1px; filter: drop-shadow(0 0 6px rgba(255, 183, 3, .35)); }
+
+  /* Presente saindo de trás do canto inferior esquerdo do card (z-index -1 dentro do
+     grid isolado = atrás do card, à frente do fundo da seção). */
+  .bfn-presente {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    left: -40px;
+    bottom: -210px;
+    width: 250px;
+    rotate: -14deg;
+    filter: drop-shadow(0 0 28px rgba(255, 183, 3, .35)) drop-shadow(0 20px 30px rgba(0, 0, 0, .6));
+  }
+
+  .bfn-fita { display: block; left: -110px; top: 50%; height: 400px; width: 246px; translate: 0 -50%; }
+
+  .bfn-bola { display: flex; right: 4%; width: 180px; }
+  .bfn-bola .natal-bola-fio { height: 70px; background: #ffb703; }
+  .bfn-bola img { filter: drop-shadow(0 0 26px rgba(255, 183, 3, .4)); }
+}
