@@ -6,9 +6,9 @@ import Lp12Fechamento from "@/components/sections/lp12-fechamento";
 import Lp12Footer from "@/components/sections/lp12-footer";
 import Tracker from "@/components/analytics/tracker";
 import Clarity from "@/components/analytics/clarity";
-import CountdownBar from "@/components/ui/countdown-bar";
+import NatalCountdown from "@/components/ui/natal-countdown";
 import NatalPattern from "@/components/ui/natal-pattern";
-import type { Theme } from "@/lib/variants";
+import { isVariantSlug, variants, type Theme, type Variant } from "@/lib/variants";
 import localFont from "next/font/local";
 
 // Manual NatalAlpha: Playfair Display nos títulos/ofertas e Manrope no texto, as duas
@@ -42,13 +42,15 @@ export default function Lp12Landing({
   theme: Theme;
   countdown: { label: string; endsAt?: string };
 }) {
+  const config: Variant | undefined = isVariantSlug(variant) ? variants[variant] : undefined;
+  const brand = config?.brandLogo ?? "natal";
   return (
     <div data-theme={theme} className={`${playfair.variable} ${manrope.variable} bg-lp-off`}>
-      <CountdownBar label={countdown.label} endsAt={countdown.endsAt} />
+      <NatalCountdown label={countdown.label} endsAt={countdown.endsAt} visibleFrom={config?.countdownVisibleFrom} />
       <main>
         <Tracker variant={variant} />
         <Clarity />
-        <Lp12Hero variant={variant} />
+        <Lp12Hero variant={variant} brand={brand} />
         <NatalPattern />
         <Lp12Objecoes />
         <Lp12Pizzaria />
@@ -57,7 +59,7 @@ export default function Lp12Landing({
         <Lp12Fechamento />
         <NatalPattern />
       </main>
-      <Lp12Footer />
+      <Lp12Footer brand={brand} />
     </div>
   );
 }

@@ -10,6 +10,11 @@ export type Variant = {
   footnote?: string;
   // Sem endsAt, o cronômetro conta até o fim do mês corrente.
   countdown?: { label: string; endsAt?: string };
+  // Antes desta data (ISO com fuso) a barra mostra só o rótulo, sem os números.
+  // Decidido no client, então vale o relógio de quem acessa, não a data do build.
+  countdownVisibleFrom?: string;
+  // Marca no topo/rodapé da lp-12 (padrão "natal").
+  brandLogo?: "natal" | "alpha";
   // Seção de vídeo da Universidade FFM logo após os depoimentos.
   universidade?: boolean;
   // Galeria de fotos do palestrante logo após o hero.
@@ -87,6 +92,8 @@ export const variants = {
     theme: "natal",
     headline: content.natal.hero.title,
     countdown: { label: content.natal.hero.chapeu, endsAt: "2026-12-21T23:59:59-03:00" },
+    countdownVisibleFrom: "2026-12-15T00:00:00-03:00",
+    brandLogo: "natal",
     layout: "natal",
   },
 } as const satisfies Record<string, Variant>;

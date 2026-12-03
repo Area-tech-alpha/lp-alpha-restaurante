@@ -438,6 +438,8 @@ export const content = {
       subtitle:
         "A gente monta um plano de ação de Natal para o seu restaurante: promove os produtos certos para trazer cliente novo em dezembro e transformar esse cliente em cliente fiel o ano todo.",
       bonusTitle: "Você ainda leva:",
+      // Linha curta só no celular (texto aguardando OK do Gabriel; manter "cerca de").
+      mobileBonusLine: "Você ainda leva: 1º mês grátis (cerca de R$ 2.500) + 1 mês de CardápioWeb",
       bonus: [
         "1º mês grátis em qualquer plano da Alpha, o que dá cerca de R$ 2.500 no plano mais vendido",
         "1 mês grátis de CardápioWeb, o cardápio digital que usamos na Alpha's Pizzaria",
