@@ -106,7 +106,7 @@ export const variants = {
     countdown: { label: natalBf.hero.chapeu, endsAt: "2026-12-21T23:59:00-03:00" },
     layout: "black-friday",
     edition: "natal",
-    mobileDecor: true,
+    mobileDecor: false,
   },
 } as const satisfies Record<string, Variant>;
 
