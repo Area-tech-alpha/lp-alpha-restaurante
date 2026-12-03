@@ -1,4 +1,4 @@
-import { content } from "@/lib/content";
+import { content, natalBf } from "@/lib/content";
 
 export type Theme = "gold" | "black" | "natal";
 
@@ -23,6 +23,8 @@ export type Variant = {
   // + página /[variant]/agendamento. "black-friday": components/black-friday-landing.
   // Sem layout, usa a composição padrão.
   layout?: "agendamento" | "black-friday" | "natal";
+  // Só no layout "black-friday": "natal" troca a copy pela da lp-12 e liga os enfeites (lp-13).
+  edition?: "natal";
 };
 
 
@@ -95,6 +97,13 @@ export const variants = {
     countdownVisibleFrom: "2026-12-15T00:00:00-03:00",
     brandLogo: "natal",
     layout: "natal",
+  },
+  "lp-13": {
+    theme: "black",
+    headline: natalBf.hero.title,
+    countdown: { label: natalBf.hero.chapeu, endsAt: "2026-12-21T23:59:00-03:00" },
+    layout: "black-friday",
+    edition: "natal",
   },
 } as const satisfies Record<string, Variant>;
 
