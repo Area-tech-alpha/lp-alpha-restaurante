@@ -25,6 +25,8 @@ export type Variant = {
   layout?: "agendamento" | "black-friday" | "natal";
   // Só no layout "black-friday": "natal" troca a copy pela da lp-12 e liga os enfeites (lp-13).
   edition?: "natal";
+  // edition "natal": enfeites também no celular (false = celular sem enfeites, como a lp-11).
+  mobileDecor?: boolean;
 };
 
 
@@ -104,6 +106,7 @@ export const variants = {
     countdown: { label: natalBf.hero.chapeu, endsAt: "2026-12-21T23:59:00-03:00" },
     layout: "black-friday",
     edition: "natal",
+    mobileDecor: false,
   },
 } as const satisfies Record<string, Variant>;
 

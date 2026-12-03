@@ -78,6 +78,7 @@ export default async function VariantPage({
         theme={config.theme}
         countdown={config.countdown}
         edition={config.edition}
+        mobileDecor={config.mobileDecor}
       />
     );
   }

@@ -20,15 +20,17 @@ export default function BlackFridayLanding({
   theme,
   countdown,
   edition,
+  mobileDecor = false,
 }: {
   variant: string;
   theme: Theme;
   countdown: { label: string; endsAt?: string };
   edition?: "natal";
+  mobileDecor?: boolean;
 }) {
   if (edition === "natal") {
     return (
-      <div data-theme={theme} className="bf-natal bg-lp-off">
+      <div data-theme={theme} className={`bf-natal bg-lp-off ${mobileDecor ? "bfn-mobile-decor" : ""}`}>
         <CountdownBar label={countdown.label} endsAt={countdown.endsAt} />
         <main>
           <Tracker variant={variant} />

@@ -16,7 +16,7 @@ export default function BlackFridayFechamento({
   return (
     <section
       aria-labelledby="bf-fechamento"
-      className={`border-t-4 border-lp-gold-2 bg-lp-panel px-4 py-16 sm:px-6 md:py-24${natal ? " relative overflow-hidden" : ""}`}
+      className={`border-t-4 border-lp-gold-2 bg-lp-panel px-4 py-16 sm:px-6 md:py-24 ${natal ? "relative overflow-hidden" : ""}`}
     >
       {natal && (
         <>
@@ -24,7 +24,7 @@ export default function BlackFridayFechamento({
           <NatalBola className="bfn-bola" src="/lp-13/bola-veludo-preta.webp" sizes="180px" />
         </>
       )}
-      <div className={`mx-auto max-w-[820px] text-center${natal ? " relative z-[2]" : ""}`}>
+      <div className={`mx-auto max-w-[820px] text-center ${natal ? "relative z-[2]" : ""}`}>
         <h2
           id="bf-fechamento"
           className="font-lp-display text-[clamp(1.8rem,4vw,2.8rem)] leading-[1.15] font-semibold text-lp-ink"
