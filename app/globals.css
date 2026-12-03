@@ -428,6 +428,45 @@ body {
   color: var(--natal-cream);
 }
 [data-theme="natal"] .natal-h1-offer { color: var(--natal-champagne-hi); }
+/* Celular no padrão da lp-11: H1 ~29px, H2 pequena e linha curta do valor, para o
+   form começar perto de 400px em 390x844. */
+@media (max-width: 1023px) {
+  [data-theme="natal"] .natal-h1 { font-size: 29px; line-height: 1.15; }
+  [data-theme="natal"] h2.natal-h2 {
+    font-size: 15.5px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: rgba(255, 241, 216, .85);
+  }
+}
+[data-theme="natal"] .natal-bonus-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--natal-champagne-hi);
+}
+@media (min-width: 1024px) { [data-theme="natal"] .natal-bonus-line { display: none; } }
+
+/* Antes de countdownVisibleFrom: só o chapéu, centralizado na mesma altura da barra
+   com números (os números ficam invisíveis, mas ocupando espaço → zero layout shift). */
+[data-theme="natal"] .natal-timer-chapeu [role="timer"] > div > * { visibility: hidden; }
+[data-theme="natal"] .natal-timer-chapeu [role="timer"]::after {
+  content: attr(aria-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 12px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
 @media (min-width: 1024px) { [data-theme="natal"] .natal-h1 { line-height: 1.1; } }
 [data-theme="natal"] .natal-h1-offer em { font-style: italic; }
 [data-theme="natal"] .natal-h2 {

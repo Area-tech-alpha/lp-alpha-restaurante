@@ -1,4 +1,5 @@
 import Image from "next/image";
+import NatalBrandLogo from "@/components/ui/natal-brand-logo";
 import AlphaMark from "@/components/ui/alpha-mark";
 import NatalGift from "@/components/ui/natal-gift";
 import { NatalFita, NatalObject } from "@/components/ui/natal-ornament";
@@ -17,7 +18,7 @@ const fields = {
 // presente no centro cortado pela base (atrás do card), fita entrando pela borda
 // esquerda e form à direita. Celular: logo → H1 → H2 → form → presente menor (mesma ordem do DOM;
 // "Você ainda leva" fica só no desktop).
-export default function Lp12Hero({ variant }: { variant: string }) {
+export default function Lp12Hero({ variant, brand = "natal" }: { variant: string; brand?: "natal" | "alpha" }) {
   return (
     <section
       aria-labelledby="lp12-titulo"
@@ -35,19 +36,12 @@ export default function Lp12Hero({ variant }: { variant: string }) {
       />
 
       <div className="relative z-[2] mx-auto max-w-[1240px]">
-        <div className="natal-hero-logo border-b border-[rgba(255,241,216,0.18)] pb-4 lg:pb-3">
-          <Image
-            src="/lp-12/logo-natalalpha-creme.webp"
-            alt="Natal Alpha"
-            width={640}
-            height={132}
-            priority
-            sizes="(min-width: 1024px) 184px, 140px"
-            className="h-auto w-[140px] lg:w-[164px]"
-          />
+        {/* Linha da marca só no desktop; no celular o H1 vem logo após a barra. */}
+        <div className="natal-hero-logo hidden border-b border-[rgba(255,241,216,0.18)] pb-3 lg:block">
+          <NatalBrandLogo brand={brand} where="hero" />
         </div>
 
-        <div className="natal-hero-grid mt-5 grid grid-cols-1 gap-y-4 lg:mt-6 lg:grid-cols-[minmax(0,1fr)_440px] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-12 lg:gap-y-[18px]">
+        <div className="natal-hero-grid grid grid-cols-1 lg:mt-6 lg:grid-cols-[minmax(0,1fr)_440px] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-12 lg:gap-y-[18px]">
           <div className="lg:col-start-1 lg:row-start-1">
             <h1 id="lp12-titulo" className="natal-h1 text-balance lg:text-wrap">
               <span className="natal-h1-offer">{renderItalics(title.marked, "")}</span>
@@ -55,11 +49,22 @@ export default function Lp12Hero({ variant }: { variant: string }) {
             </h1>
           </div>
 
-          <div className="max-w-[600px] lg:max-w-none lg:col-start-1 lg:row-start-2">
+          <div className="mt-2.5 max-w-[600px] lg:mt-0 lg:max-w-none lg:col-start-1 lg:row-start-2">
             <h2 className="natal-h2">
               {hero.subtitle}
             </h2>
-            {/* "Você ainda leva:" só no desktop; no celular o form vem logo após o H2. */}
+            <p className="natal-bonus-line mt-2 lg:hidden">
+              <Image
+                src="/lp-12/laco-champagne.webp"
+                alt=""
+                width={1146}
+                height={1135}
+                sizes="16px"
+                className="mt-0.5 h-4 w-4 shrink-0"
+              />
+              <span>{hero.mobileBonusLine}</span>
+            </p>
+            {/* Bloco "Você ainda leva:" só no desktop; no celular vale a linha curta acima. */}
             <div className="hidden lg:block">
             <h3 className="natal-bonus-label mt-[22px]">{hero.bonusTitle}</h3>
             <ul className="mt-2.5 flex flex-col gap-2">
@@ -80,7 +85,7 @@ export default function Lp12Hero({ variant }: { variant: string }) {
             </div>
           </div>
 
-          <div className="mt-1 lg:mt-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+          <div className="mt-4 lg:mt-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
             <NatalGift variant={variant} fields={fields} submitLabel={cta} />
           </div>
         </div>
