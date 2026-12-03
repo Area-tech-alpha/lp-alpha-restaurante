@@ -38,28 +38,28 @@ export default function BlackFridayHero({
   return (
     <section
       aria-labelledby="bf-titulo"
-      className="relative overflow-hidden bg-lp-off px-4 pt-5 pb-14 sm:px-6 md:pt-14 md:pb-20"
+      className={`relative overflow-hidden bg-lp-off px-4 pt-5 pb-14 sm:px-6 md:pt-14 md:pb-20 ${natal ? "bfn-hero" : ""}`}
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-lp-gold-2/15 blur-3xl"
       />
       {natal && <AlphaMark className="bfn-mark" />}
-      <div className={`relative ${natal ? "isolate " : ""}mx-auto grid max-w-[1180px] grid-cols-1 gap-5 md:grid-cols-[1.1fr_1fr] md:gap-x-14 md:gap-y-8`}>
-        <div className={`md:col-start-1 md:row-start-1 md:self-center ${bonusVisible ? "" : "md:row-span-2"}`}>
+      <div className={`relative ${natal ? "isolate " : ""}mx-auto grid max-w-[1180px] grid-cols-1 gap-5 md:grid-cols-[1.1fr_1fr] md:gap-x-14 md:gap-y-8 ${natal ? "bfn-grid" : ""}`}>
+        <div className={`md:col-start-1 md:row-start-1 md:self-center ${bonusVisible ? "" : "md:row-span-2"} ${natal ? "bfn-texto" : ""}`}>
           <h1
             id="bf-titulo"
-            className="font-lp-display text-[26px] leading-[1.15] font-semibold text-lp-ink sm:text-[36px] md:text-[clamp(2.6rem,3.6vw,3.9rem)] md:leading-[1.1]"
+            className={`font-lp-display text-[26px] leading-[1.15] font-semibold text-lp-ink sm:text-[36px] md:text-[clamp(2.6rem,3.6vw,3.9rem)] md:leading-[1.1] ${natal ? "bfn-h1" : ""}`}
           >
             {renderHeadline(hero.title)}
           </h1>
-          <h2 className="mt-3 max-w-[560px] text-[15.5px] leading-[1.5] font-normal text-lp-text-muted md:mt-5 md:text-[20px]">
+          <h2 className={`mt-3 max-w-[560px] text-[15.5px] leading-[1.5] font-normal text-lp-text-muted md:mt-5 md:text-[20px] ${natal ? "bfn-h2" : ""}`}>
             {hero.subtitle}
           </h2>
         </div>
 
         {bonusVisible && (
-          <div className={`md:col-start-1 md:row-start-2${natal ? " hidden lg:block" : ""}`}>
+          <div className={`md:col-start-1 md:row-start-2 ${natal ? "hidden lg:block" : ""}`}>
             <h3 className="font-lp-heading text-xs font-bold tracking-[.08em] text-lp-gold-2 uppercase md:text-sm">
               {hero.bonusTitle}
             </h3>
@@ -101,6 +101,16 @@ export default function BlackFridayHero({
               sizes="250px"
               priority
               className="bfn-presente"
+            />
+          )}
+          {/* Celular (mobileDecor): presente abaixo do card, lazy (fora da 1ª tela). */}
+          {natal && (
+            <NatalObject
+              src="/lp-13/presente-veludo-preto.webp"
+              width={1023}
+              height={1088}
+              sizes="170px"
+              className="bfn-presente-m"
             />
           )}
           <LeadForm variant={variant} fields={fields} submitLabel={hero.submitLabel} />
