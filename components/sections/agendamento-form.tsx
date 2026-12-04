@@ -14,10 +14,13 @@ export default function AgendamentoForm({ variant }: { variant: string }) {
     <section
       id="formulario"
       aria-labelledby="formulario-titulo"
-      className="bg-lp-off px-6 py-20"
+      className="bg-lp-off px-6 py-20 max-lg:contents"
     >
-      <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-start gap-10 md:grid-cols-2 md:gap-14">
-        <div>
+      {/* Celular (<1024px): section e grid viram display:contents, e o card do form
+          sobe para logo abaixo do hero (order em agendamento-landing); os passos
+          ficam no lugar da seção. Mesmo form, uma vez só no DOM. */}
+      <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-start gap-10 md:grid-cols-2 md:gap-14 max-lg:contents">
+        <div className="max-lg:order-5 max-lg:bg-lp-off max-lg:px-6 max-lg:py-16">
           <Eyebrow>{formBlock.eyebrow}</Eyebrow>
           <h2
             id="formulario-titulo"
@@ -46,7 +49,11 @@ export default function AgendamentoForm({ variant }: { variant: string }) {
           </ol>
         </div>
 
-        <div id="contato" data-section="form" className="rounded-[22px] border border-lp-border-gold bg-lp-panel p-5 sm:p-[26px]">
+        <div
+          id="contato"
+          data-section="form"
+          className="scroll-mt-4 rounded-[22px] border border-lp-border-gold bg-lp-panel p-5 sm:p-[26px] max-lg:order-2 max-lg:mx-6 max-lg:mb-10"
+        >
           <h3 className="mb-1 text-[17px] font-semibold text-lp-ink">{formBlock.formTitle}</h3>
           <span className="mb-4 block text-[12.5px] text-lp-text-dim">{formBlock.formSubtitle}</span>
           <LeadForm variant={variant} fields={fields} submitLabel={formBlock.submitLabel} />
