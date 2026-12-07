@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import PhoneInput, { getCountryCallingCode } from "react-phone-number-input";
 import type { Value as PhoneValue, Country } from "react-phone-number-input";
 import "react-phone-number-input/style.css";
-import { leadSchema } from "@/lib/validation";
+import { leadSchema, telefoneSchema } from "@/lib/validation";
 import { submitLead } from "@/app/actions/submit-lead";
 import { submitPartialLead } from "@/app/actions/submit-partial-lead";
 import { content } from "@/lib/content";
@@ -374,6 +374,11 @@ export default function LeadForm({
         onBlur={() => {
           tracker()?.trackFieldBlur("telefone", !!values.telefone);
           firePartialCapture({ email: values.email, telefone: values.telefone });
+          // Mostra o erro já ao sair do campo (não só no envio).
+          if (values.telefone) {
+            const r = telefoneSchema.safeParse(values.telefone);
+            if (!r.success) setErrors((prev) => ({ ...prev, telefone: r.error.issues[0]?.message }));
+          }
         }}
       >
         <label htmlFor="telefone" className={labelClass}>
@@ -382,6 +387,7 @@ export default function LeadForm({
         <PhoneInput
           id="telefone"
           defaultCountry="BR"
+          limitMaxLength
           value={values.telefone}
           onChange={setPhone}
           placeholder={c.fields.telefone.placeholder}

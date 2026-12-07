@@ -22,14 +22,18 @@ function isValidCNPJ(value: string): boolean {
   );
 }
 
+// Telefone em E.164 (ex.: +5561999999999) vindo do react-phone-number-input.
+export const telefoneSchema = z
+  .string()
+  .min(1, "Telefone obrigatório")
+  .max(20, "Telefone inválido")
+  .refine((v) => isValidPhoneNumber(v), "Telefone inválido");
+
 export const leadSchema = z
   .object({
     nome: z.string().min(2, "Nome obrigatório"),
     email: z.string().email("E-mail inválido"),
-    telefone: z
-      .string()
-      .min(1, "Telefone obrigatório")
-      .refine((v) => isValidPhoneNumber(v), "Telefone inválido"),
+    telefone: telefoneSchema,
     empresa: z.string().min(2, "Nome da empresa obrigatório"),
     segmento: z.string().min(1, "Selecione um segmento"),
     faturamento: z.string().min(1, "Selecione uma faixa de faturamento"),
@@ -64,4 +68,4 @@ export type LeadFormData = z.infer<typeof leadSchema>;
 // campo reprovaria o objeto inteiro e descartaria os dois. Ver
 // app/actions/submit-partial-lead.ts.
 export const partialEmailSchema = z.string().trim().email();
-export const partialTelefoneSchema = z.string().refine((v) => isValidPhoneNumber(v));
+export const partialTelefoneSchema = z.string().max(20).refine((v) => isValidPhoneNumber(v));
