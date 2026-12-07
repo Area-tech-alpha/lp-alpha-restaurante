@@ -19,7 +19,7 @@ export const agendamentoConfig = {
   // 0 = domingo ... 6 = sábado (Date#getUTCDay). Seg a sex; fim de semana nunca entra.
   businessDays: [1, 2, 3, 4, 5],
   // Dias bloqueados (YYYY-MM-DD). Vazio a pedido: feriado aparece como um dia normal.
-  holidays: [] as readonly string[],
+  holidays: ["2026-12-07"] as readonly string[],
   // Teto de dias corridos para achar os `nextBusinessDays` dias úteis.
   maxLookaheadDays: 21,
   // "all" | "externalOnly" | "none": quem recebe o e-mail de convite do Google.
