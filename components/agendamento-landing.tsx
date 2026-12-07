@@ -1,5 +1,5 @@
 import { FaqJsonLd } from "@/components/json-ld";
-import AgendamentoHero from "@/components/sections/agendamento-hero";
+import AgendamentoHero, { AgendamentoPolaroids } from "@/components/sections/agendamento-hero";
 import Marquee from "@/components/sections/marquee";
 import AgendamentoForm from "@/components/sections/agendamento-form";
 import Testimonials from "@/components/sections/testimonials";
@@ -32,9 +32,16 @@ export default function AgendamentoLanding({
         <Tracker variant={variant} />
         <Clarity />
         <StickyCta label={lp.hero.cta} />
-        <AgendamentoHero headline={headline} />
-        <Marquee items={lp.marquee} />
-        <AgendamentoForm variant={variant} />
+        {/* Celular: hero → form → polaroids → faixa → passos (order). Desktop: blocos
+            na ordem do DOM, como antes. */}
+        <div className="flex flex-col bg-lp-hero-bg lg:block lg:bg-transparent">
+          <AgendamentoHero headline={headline} className="order-1 max-lg:pb-10" />
+          <AgendamentoPolaroids className="order-3 px-6 pb-12" />
+          <div className="order-4">
+            <Marquee items={lp.marquee} />
+          </div>
+          <AgendamentoForm variant={variant} />
+        </div>
         <Testimonials
           layout="carousel"
           sectionLabel={lp.testimonials.sectionLabel}

@@ -241,14 +241,10 @@ export const content = {
       subtitle:
         "Somos a engrenagem invisível dos maiores restaurantes do Brasil. Fale com um especialista e descubra o método que a Alpha aplica todos os dias, dentro do food service.",
       cta: "Falar com um especialista",
-      // A primeira é a de destaque (LCP): o hero a renderiza grande e com priority.
+      // Só aparecem no celular, abaixo do form. Foto do time em destaque é opcional:
+      // para voltar, adicionar aqui { src: "/lp-09/polaroid-time-alpha-2026.webp",
+      // width, height, alt, featured: true } — ela aparece grande também no desktop.
       polaroids: [
-        {
-          src: "/lp-09/polaroid-time-alpha.webp",
-          width: 1100,
-          height: 902,
-          alt: "Time Alpha reunido no escritório",
-        },
         {
           src: "/lp-09/polaroid-escritorio.webp",
           width: 422,
